@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteOrigin } from '../site-pages';
 import Orb from '../components/Orb.astro';
 import { APP, TECHNIQUES } from '../app';
 
-const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://tryrefresher.app';
+const site = siteOrigin(Astro.site);
 
 const facts = [
   ['Name', APP.fullName],

@@ -9,8 +9,25 @@
 ## Product
 
 - [Home](https://tryrefresher.app/): every technique with its exact pattern, and what the app records.
+- [Techniques](https://tryrefresher.app/techniques): every technique, session and heart rate page, one line each.
 - [Support](https://tryrefresher.app/support): subscriptions, restoring purchases, deleting your data, refunds.
 - [Press kit](https://tryrefresher.app/press): boilerplate, app facts, icon and screenshots.
+
+## In other languages
+
+The home page in each language the app ships, written natively:
+
+- [Deutsch](https://tryrefresher.app/de)
+- [Español](https://tryrefresher.app/es)
+- [Français](https://tryrefresher.app/fr)
+- [Italiano](https://tryrefresher.app/it)
+- [Nederlands](https://tryrefresher.app/nl)
+- [Português](https://tryrefresher.app/pt)
+- [Русский](https://tryrefresher.app/ru)
+- [Türkçe](https://tryrefresher.app/tr)
+- [हिन्दी](https://tryrefresher.app/hi)
+- [日本語](https://tryrefresher.app/ja)
+- [繁體中文](https://tryrefresher.app/zh-hant)
 
 ## Legal
 

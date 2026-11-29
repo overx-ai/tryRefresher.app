@@ -1,7 +1,10 @@
 ---
 import { APP } from '../app';
-export interface Props { label?: string }
-const { label = 'Download on the App Store' } = Astro.props;
+import { CHROME } from '../i18n/chrome';
+import { DEFAULT_LOCALE, type Locale } from '../site-pages';
+export interface Props { locale?: Locale }
+const { locale = DEFAULT_LOCALE } = Astro.props;
+const label = CHROME[locale].appStore;
 ---
 <a class="btn" href={APP.appStoreUrl} rel="noopener">
   <svg viewBox="0 0 24 24" aria-hidden="true">

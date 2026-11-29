@@ -7,16 +7,26 @@
 // only when that page's copy actually changed. Never wire it to the build clock:
 // nine pages all claiming to change on every deploy is worse than no date at all.
 //
-// `locale` defaults to 'en'. A de/es entry is a native page, not a twin of an
-// English one, so it is self-canonical and carries no hreflang; see CLAUDE.md.
-export const LOCALES = { en: 'en-US', de: 'de-DE', es: 'es-ES' } as const;
+// `locale` defaults to 'en'. Every language the app ships has a home page, and the
+// homes are true twins: one hreflang group. Articles are native pages, not twins, so
+// they stay self-canonical with no hreflang; see CLAUDE.md.
+export const LOCALES = {
+  en: 'en-US', de: 'de-DE', es: 'es-ES', fr: 'fr-FR', it: 'it-IT', nl: 'nl-NL',
+  pt: 'pt-BR', ru: 'ru-RU', tr: 'tr-TR', hi: 'hi-IN', ja: 'ja-JP', 'zh-hant': 'zh-Hant-TW',
+} as const;
 export type Locale = keyof typeof LOCALES;
 export const DEFAULT_LOCALE: Locale = 'en';
+export const LOCALE_KEYS = Object.keys(LOCALES) as Locale[];
+export const NON_DEFAULT_LOCALES = LOCALE_KEYS.filter((l) => l !== DEFAULT_LOCALE);
+// Locales with technique pages; technique-strings.ts carries UI strings for these only.
+export type ArticleLocale = 'en' | 'de' | 'es';
 
 export interface SitePage { slug: string; lastmod: string; locale?: Locale }
 
 export const SITE_PAGES = [
-  { slug: '',                       lastmod: '2026-11-25' },
+  { slug: '',                       lastmod: '2026-11-29' },
+  ...NON_DEFAULT_LOCALES.map((locale) => ({ slug: '' as const, lastmod: '2026-11-29', locale })),
+  { slug: 'techniques',             lastmod: '2026-11-29' },
   { slug: 'support',                lastmod: '2026-09-02' },
   { slug: 'privacy',                lastmod: '2026-09-03' },
   { slug: 'terms',                  lastmod: '2026-09-03' },
@@ -42,7 +52,19 @@ export const SITE_PAGES = [
 
 export type Slug = (typeof SITE_PAGES)[number]['slug'];
 
-export const LANGUAGE_NAMES: Record<Locale, string> = { en: 'English', de: 'Deutsch', es: 'Español' };
+export const LANGUAGE_NAMES: Record<Locale, string> = {
+  en: 'English', de: 'Deutsch', es: 'Español', fr: 'Français', it: 'Italiano', nl: 'Nederlands',
+  pt: 'Português', ru: 'Русский', tr: 'Türkçe', hi: 'हिन्दी', ja: '日本語', 'zh-hant': '繁體中文',
+};
+
+// hreflang wants a language (plus script where it matters), not our storefront region.
+export const hreflangOf = (l: Locale) => (l === 'zh-hant' ? 'zh-Hant' : LOCALES[l].split('-')[0]);
+
+// The home pages are the one hreflang group: every home lists all twelve plus x-default.
+export const homeAlternates = (site: string) => [
+  ...LOCALE_KEYS.map((l) => ({ hreflang: hreflangOf(l), href: `${site}${pathFor('', l)}` })),
+  { hreflang: 'x-default', href: `${site}/` },
+];
 
 // One topic, written natively per locale. Each page links to the others as related
 // reading in another language. They are separate self-canonical articles, so this is
@@ -64,6 +86,9 @@ export const TOPIC_PEERS: Partial<Record<Locale, { slug: Slug; title: string }>>
   },
 ];
 
+// Absolute origin without a trailing slash, from astro.config's `site`.
+export const siteOrigin = (site: URL | undefined) => (site?.toString() ?? 'https://tryrefresher.app').replace(/\/$/, '');
+
 export const pathFor = (slug: string, locale: Locale = DEFAULT_LOCALE) => {
   const prefix = locale === DEFAULT_LOCALE ? '' : `/${locale}`;
   return slug ? `${prefix}/${slug}` : prefix || '/';
@@ -71,13 +96,19 @@ export const pathFor = (slug: string, locale: Locale = DEFAULT_LOCALE) => {
 
 // Fails the build when a page or a sibling link points at a slug that has no
 // entry in that locale, which would otherwise ship a 404 or a wrong canonical.
-export const registeredPath = (slug: string, locale: Locale) => {
+const registeredEntry = (slug: string, locale: Locale): SitePage => {
   const pages: readonly SitePage[] = SITE_PAGES;
-  if (!pages.some((e) => e.slug === slug && (e.locale ?? DEFAULT_LOCALE) === locale)) {
-    throw new Error(`No SITE_PAGES entry for slug "${slug}" in locale "${locale}"`);
-  }
+  const entry = pages.find((e) => e.slug === slug && (e.locale ?? DEFAULT_LOCALE) === locale);
+  if (!entry) throw new Error(`No SITE_PAGES entry for slug "${slug}" in locale "${locale}"`);
+  return entry;
+};
+
+export const registeredPath = (slug: string, locale: Locale) => {
+  registeredEntry(slug, locale);
   return pathFor(slug, locale);
 };
+
+export const registeredLastmod = (slug: string, locale: Locale) => registeredEntry(slug, locale).lastmod;
 
 export const topicPeers = (slug: string, locale: Locale) => {
   const group = TOPIC_PEERS.find((g) => g[locale]?.slug === slug) ?? {};

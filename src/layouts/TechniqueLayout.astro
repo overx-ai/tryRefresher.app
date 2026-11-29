@@ -5,8 +5,9 @@ import BaseLayout from './BaseLayout.astro';
 import AppStoreBadge from '../components/AppStoreBadge.astro';
 import VideoEmbed from '../components/VideoEmbed.astro';
 import { APP, TECHNIQUES } from '../app';
-import { DEFAULT_LOCALE, LANGUAGE_NAMES, LOCALES, registeredPath, topicPeers, type Locale, type Slug } from '../site-pages';
+import { DEFAULT_LOCALE, LANGUAGE_NAMES, LOCALES, pathFor, registeredLastmod, registeredPath, siteOrigin, topicPeers, type ArticleLocale, type Slug } from '../site-pages';
 import { TECHNIQUE_STRINGS } from './technique-strings';
+import { CHROME } from '../i18n/chrome';
 import { appSchema, articleSchema, breadcrumb, faqSchema, videoSchema } from '../schema';
 import { VIDEOS, type VideoKey } from '../videos';
 
@@ -23,7 +24,7 @@ export interface Step { name: string; seconds?: number; text: string }
 export interface Props {
   slug: Slug;
   /** Siblings are resolved in the same locale. */
-  locale?: Locale;
+  locale?: ArticleLocale;
   technique: TechniqueKey;
   /** The exact query, used as H1. */
   query: string;
@@ -53,7 +54,7 @@ const locale = p.locale ?? DEFAULT_LOCALE;
 const lang = LOCALES[locale];
 const ui = TECHNIQUE_STRINGS[locale];
 const path = registeredPath(p.slug, locale);
-const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://tryrefresher.app';
+const site = siteOrigin(Astro.site);
 const t = TECHNIQUES.find((x) => x.key === p.technique)!;
 const crumb = p.crumb ?? t.name;
 const video = p.video && VIDEOS[p.video.main];
@@ -68,6 +69,10 @@ const proseWords = [
   ...p.faqs.flatMap((f) => [f.q, f.a]),
 ].join(' ').split(/\s+/).length;
 const readingMinutes = Math.ceil(proseWords / WORDS_PER_MINUTE);
+const lastmod = registeredLastmod(p.slug, locale);
+const homePath = pathFor('', locale);
+// English pages sit under the /techniques hub; de/es have too few pages for a hub of their own.
+const hub = locale === DEFAULT_LOCALE ? { name: CHROME[locale].nav.techniques, path: registeredPath('techniques', locale) } : undefined;
 const formatDate = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
@@ -87,28 +92,32 @@ const howToSchema = {
   description={p.description}
   slug={p.slug}
   locale={locale}
+  ogType={p.article ? 'article' : 'website'}
   structuredData={[
     ...(p.article ? [articleSchema(site, { headline: p.title, description: p.description, path, inLanguage: lang, ...p.article })] : []),
     ...(video ? [videoSchema(site, video)] : []),
-    appSchema(site), faqSchema(p.faqs, lang), howToSchema, breadcrumb(site, crumb, path, ui.home),
+    appSchema(site), faqSchema(p.faqs, lang), howToSchema, breadcrumb(site, crumb, path, ui.home, homePath, hub),
   ]}
 >
   <section class="hero container">
     <nav class="crumbs" aria-label={ui.breadcrumbLabel}>
-      <a href="/">Refresher</a><span>/</span><span>{crumb}</span>
+      <a href={homePath}>Refresher</a><span>/</span>{hub && <><a href={hub.path}>{hub.name}</a><span>/</span></>}<span>{crumb}</span>
     </nav>
     <h1>{p.query}</h1>
-    {p.article && (
+    {p.article ? (
       <p class="byline fine">
         {ui.byline(APP.developer, APP.name)} · <time datetime={p.article.datePublished}>{formatDate(p.article.datePublished)}</time> · {ui.minRead(readingMinutes)}
+        {lastmod > p.article.datePublished && <> · <time datetime={lastmod}>{ui.updated(formatDate(lastmod))}</time></>}
       </p>
+    ) : (
+      <p class="byline fine"><time datetime={lastmod}>{ui.updated(formatDate(lastmod))}</time></p>
     )}
     <p class="lede">{p.lede}</p>
     <p class="answer">{p.answer}</p>
     {video && <VideoEmbed video={video} more={moreVideo} ui={ui} />}
     {!p.article && (
       <div class="cta">
-        <AppStoreBadge />
+        <AppStoreBadge locale={locale} />
         <span class="fine">{ui.freeTrial}</span>
       </div>
     )}
@@ -221,7 +230,7 @@ const howToSchema = {
     <div class="container">
       <h2>{p.closeH2}</h2>
       <p>{p.closeP}</p>
-      <AppStoreBadge />
+      <AppStoreBadge locale={locale} />
       <div class="fine">{ui.closeFine}</div>
     </div>
   </section>
@@ -229,15 +238,12 @@ const howToSchema = {
 
 <style>
   .hero { padding-top: var(--space-2xl); max-width: calc(var(--max-width-prose) + 2 * var(--space-lg)); }
-  .crumbs { display: flex; gap: 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.11em; text-transform: uppercase; color: var(--color-ink-3); margin-bottom: var(--space-lg); }
-  .crumbs a { color: inherit; text-decoration: none; }
-  .crumbs a:hover { color: var(--color-ink); }
+  .crumbs { margin-bottom: var(--space-lg); }
   h1 { font-size: clamp(32px, 4.6vw, 54px); line-height: 1.04; letter-spacing: -0.035em; max-width: 18ch; }
   .lede { margin: var(--space-lg) 0 0; max-width: 54ch; font-size: 16.5px; color: var(--color-ink-2); line-height: 1.62; }
   .answer { margin: var(--space-md) 0 0; max-width: 62ch; font-size: 15px; line-height: 1.68; color: var(--color-ink-2); padding-left: var(--space-md); border-left: 2px solid var(--color-rule); }
   .cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: var(--space-xl); }
   .byline { margin: var(--space-md) 0 0; }
-  .fine { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.11em; text-transform: uppercase; color: var(--color-ink-3); }
 
   .spec { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--color-rule); border: 1px solid var(--color-rule); border-radius: var(--radius-lg); overflow: hidden; }
   .spec-row { background: var(--color-surface); padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }

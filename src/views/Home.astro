@@ -1,0 +1,596 @@
+---
+// The home page in every locale. Copy lives in src/i18n/home.ts (en) and src/i18n/home/{locale}.ts;
+// the twelve homes are one hreflang group (homeAlternates).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppStoreBadge from '../components/AppStoreBadge.astro';
+import Orb from '../components/Orb.astro';
+import { APP, TECHNIQUES } from '../app';
+import { DEFAULT_LOCALE, LANGUAGE_NAMES, LOCALES, TOPIC_PEERS, homeAlternates, registeredPath, siteOrigin, type Locale } from '../site-pages';
+import { appSchema as sharedAppSchema, faqSchema as sharedFaqSchema } from '../schema';
+import { homeStrings } from '../i18n/home';
+
+export interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = homeStrings(locale);
+const lang = LOCALES[locale];
+const isEn = locale === DEFAULT_LOCALE;
+const site = siteOrigin(Astro.site);
+
+const PHASE_KEYS = ['inhale', 'hold', 'exhale', 'pause'] as const;
+const SPINE_CLASSES = ['c-in', 'c-ho', 'c-ex'];
+const ACCESS_CLASS = { Included: 'acc-in', '1 free try': 'acc-try', Premium: 'acc-pro' } as const;
+
+// "Four in. Seven hold." CJK runs without spaces and stops with 。, Hindi with ।.
+const cjk = locale === 'ja' || locale === 'zh-hant';
+const spineGap = cjk ? '' : ' ';
+let spineStop = '. ';
+if (cjk) spineStop = '。';
+else if (locale === 'hi') spineStop = '। ';
+const spine = t.spine.map(([count, word], i) => ({
+  count: count + spineGap,
+  word,
+  className: SPINE_CLASSES[i],
+  stop: i < t.spine.length - 1 ? spineStop : spineStop.trim(),
+}));
+const phases = t.phases.map((p, i) => ({ ...p, key: PHASE_KEYS[i] }));
+
+// A technique links to its page in this locale: the English page on en, the native peer elsewhere.
+const pageFor = (enPage: string | undefined) => {
+  if (!enPage) return undefined;
+  if (isEn) return enPage;
+  const peer = TOPIC_PEERS.find((g) => `/${g.en?.slug}` === enPage)?.[locale];
+  return peer && registeredPath(peer.slug, locale);
+};
+
+const rows = TECHNIQUES.map((tq) => ({
+  ...tq,
+  copy: t.technique[tq.key],
+  href: pageFor('page' in tq ? tq.page : undefined),
+  accessLabel: t.access[tq.access],
+  accessClass: ACCESS_CLASS[tq.access],
+}));
+
+const claimLinks: (string | undefined)[] = isEn ? [undefined, '/hrv-breathing-app'] : [];
+const claims = t.claims.map(([head, rest], i) => ({ head, rest, href: claimLinks[i] }));
+
+// Session pages carry a full-length video of the pattern; the English homepage links each so crawlers reach them.
+const sessions = [
+  { href: '/5-minute-box-breathing', name: '5 minute box breathing', body: '18 rounds at 4-4-4-4, start to finish on video.' },
+  { href: '/4-7-8-breathing-for-sleep', name: '4-7-8 breathing for sleep', body: 'A 10-minute session for lights out.' },
+  { href: '/4-2-6-2-breathing', name: '4-2-6-2 breathing', body: 'A 14-second round with a long exhale.' },
+  { href: '/paced-breathing', name: 'Paced breathing at 6 a minute', body: 'One steady pace, counted in seconds.' },
+];
+
+// The home page passes the most authority, so it links every page that has few other inbound links:
+// on en the weakly linked English pages and the de/es articles, elsewhere that locale's own articles.
+const reading = isEn
+  ? [
+      { href: registeredPath('apple-watch-breathing-heart-rate', DEFAULT_LOCALE), name: 'Apple Watch breathing heart rate', lang: undefined },
+      { href: registeredPath('resonance-frequency-breathing', DEFAULT_LOCALE), name: 'Resonance frequency breathing', lang: undefined },
+      ...TOPIC_PEERS.flatMap((group) => (Object.keys(group) as Locale[])
+        .filter((l) => l !== DEFAULT_LOCALE)
+        .map((l) => ({ href: registeredPath(group[l]!.slug, l), name: `${group[l]!.title} (${LANGUAGE_NAMES[l]})`, lang: LOCALES[l] }))),
+    ]
+  : TOPIC_PEERS.flatMap((g) => (g[locale] ? [{ href: registeredPath(g[locale]!.slug, locale), name: g[locale]!.title, lang: undefined }] : []));
+
+const appSchema = sharedAppSchema(site);
+const faqSchema = sharedFaqSchema(t.faq.items, lang);
+
+// The phase strip is already a four-step procedure, so it gets marked up as one.
+const howToSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  inLanguage: lang,
+  name: t.howTo.name,
+  description: t.howTo.description,
+  totalTime: 'PT5M',
+  tool: t.howTo.tools.map((name) => ({ '@type': 'HowToTool', name })),
+  step: t.howTo.steps.map((s) => ({ '@type': 'HowToStep', name: s.name, text: s.text })),
+};
+---
+
+<BaseLayout
+  title={t.title}
+  description={t.description}
+  slug=""
+  locale={locale}
+  alternates={homeAlternates(site)}
+  structuredData={[appSchema, faqSchema, howToSchema]}
+>
+  <!-- HERO -->
+  <section class="hero container">
+   <div class="hero-copy">
+    <div class="meta">
+      {t.meta.map(([k, v]) => <span>{k} <i>{v}</i></span>)}
+    </div>
+    <h1>{t.h1}</h1>
+    <p class="lede">{t.lede}</p>
+    <p class="answer">{t.answer}</p>
+    <div class="cta">
+      <AppStoreBadge locale={locale} />
+      <span class="fine">{t.trial}</span>
+    </div>
+   </div>
+   <Orb size="min(320px, 32vw)" glow class="hero-orb" />
+  </section>
+
+  <!-- THE SPINE: one breath cycle, and the four cells below sit under its crests -->
+  <p class="spine-head">{spine.map((s) => <>{s.count}<span class={s.className}>{s.word}</span>{s.stop}</>)}</p>
+
+  <svg class="spine" viewBox="0 0 1200 168" preserveAspectRatio="none" role="img"
+       aria-label={t.spineAria}>
+    <defs>
+      <linearGradient id="wg" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="4%" class="g-in" />
+        <stop offset="33%" class="g-ho" />
+        <stop offset="66%" class="g-ex" />
+        <stop offset="96%" class="g-pa" />
+      </linearGradient>
+    </defs>
+    <path class="trace" d="M0 112 C 92 112 112 38 208 38 L392 38 C 488 38 508 130 604 130 L788 130 C 884 130 904 58 1000 58 L1140 58 C 1178 58 1188 104 1200 108" />
+    <circle cx="208" cy="38" r="5.5" class="d-in" />
+    <circle cx="604" cy="130" r="5.5" class="d-ho" />
+    <circle cx="1000" cy="58" r="5.5" class="d-ex" />
+  </svg>
+
+  <div class="phases">
+    {phases.map((p) => (
+      <div class="ph" style={`--c: var(--phase-${p.key})`}>
+        <span class="ph-l">{p.label}</span>
+        <span class="ph-v tnum">{p.value}</span>
+        <p>{p.body}</p>
+      </div>
+    ))}
+  </div>
+
+  <!-- THE DATASHEET -->
+  <section class="sec container" id="techniques">
+    <div class="sec-head">
+      <span class="lbl">{t.techniques.lbl}</span>
+      <h2>{t.techniques.h2}</h2>
+      <p>{t.techniques.p}</p>
+    </div>
+
+    <div class="sheet">
+      <div class="scroll-x">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{t.table.technique}</th>
+              <th scope="col">{t.table.pattern}</th>
+              <th scope="col" class="col-access">{t.table.access}</th>
+              <th scope="col" class="col-ratio">{t.table.ratio}</th>
+              <th scope="col" class="col-when">{t.table.when}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr>
+                <td>
+                  <span class="tname" style={`--c: var(--t-${row.key})`}><em></em>{row.href ? <a href={row.href}>{row.copy.name}</a> : row.copy.name}</span>
+                  <span class="tfor-m" aria-hidden="true">{row.copy.when}<b class="acc-m">{row.accessLabel}</b></span>
+                </td>
+                <td class="tpat">{row.copy.pattern}</td>
+                <td class="cell-access">
+                  <span class={`acc ${row.accessClass}`}>{row.accessLabel}</span>
+                </td>
+                <td class="cell-ratio">
+                  <span class="ratio">
+                    {row.ratio.map(([phase, weight]) => (
+                      <i
+                        style={`flex:${weight}; background: var(--phase-${String(phase).replace('-soft', '')})`}
+                        class={String(phase).endsWith('-soft') ? 'soft' : undefined}
+                      ></i>
+                    ))}
+                  </span>
+                </td>
+                <td class="tfor cell-when">{row.copy.when}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="legend">
+        <span><i style="background: var(--phase-inhale)"></i>{t.legend.inhale}</span>
+        <span><i style="background: var(--phase-hold)"></i>{t.legend.hold}</span>
+        <span><i style="background: var(--phase-exhale)"></i>{t.legend.exhale}</span>
+        <span><i style="background: var(--phase-pause)"></i>{t.legend.pause}</span>
+        <span class="scale">{t.legend.scale}</span>
+      </div>
+    </div>
+  </section>
+
+  {isEn ? (
+  <!-- SESSIONS ON VIDEO -->
+  <section class="sec container" id="sessions">
+    <div class="sec-head">
+      <span class="lbl">Sessions on video</span>
+      <h2>Five to thirty minutes, on video.</h2>
+    </div>
+    <div class="plat">
+      {sessions.map((v) => (
+        <div>
+          <h3><a href={v.href}>{v.name}</a></h3>
+          <p>{v.body}</p>
+        </div>
+      ))}
+    </div>
+    <ul class="reading">
+      {reading.map((r) => <li><a href={r.href} lang={r.lang}>{r.name}</a></li>)}
+    </ul>
+  </section>
+  ) : reading.length > 0 && (
+  <section class="sec container">
+    <span class="lbl">{t.articlesLbl}</span>
+    <ul class="reading">
+      {reading.map((r) => <li><a href={r.href}>{r.name}</a></li>)}
+    </ul>
+  </section>
+  )}
+
+  <!-- THE NUMBER AT THE END -->
+  <section class="sec container" id="evidence">
+    <div class="sec-head">
+      <span class="lbl">{t.evidence.lbl}</span>
+      <h2>{t.evidence.h2}</h2>
+      <p>{t.evidence.p}</p>
+    </div>
+
+    <div class="evid">
+      <div class="panel">
+        <div class="panel-h">
+          <span class="lbl">{t.panel.readout}</span>
+          <span class="lbl">{t.panel.example}</span>
+        </div>
+        <div class="panel-b">
+          <span class="lbl">{t.panel.heartRate}</span>
+          <div class="delta">
+            <span class="a">78</span>
+            <span class="arw">→</span>
+            <span class="b">69</span>
+            <span class="d">−9</span>
+          </div>
+          <svg class="ecg" viewBox="0 0 320 56" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 18 L32 18 L38 6 L44 33 L50 18 L78 18 L84 7 L90 34 L96 18 L128 18 L134 9 L140 33 L146 19 L182 19 L188 13 L194 31 L200 21 L236 21 L242 16 L248 30 L254 23 L320 23" />
+          </svg>
+        </div>
+        <div class="mini2">
+          <div class="mini"><span class="lbl">{t.panel.pace}</span><span class="mv tnum">{new Intl.NumberFormat(lang).format(5.5)}<u>{t.panel.perMin}</u></span></div>
+          <div class="mini"><span class="lbl">{t.panel.duration}</span><span class="mv tnum">2:00</span></div>
+        </div>
+      </div>
+
+      <ul class="claims">
+        {claims.map((c) => (
+          <li><s></s><span><b>{c.href ? <a href={c.href}>{c.head}</a> : c.head}</b> {c.rest}</span></li>
+        ))}
+      </ul>
+    </div>
+
+    <aside class="note">
+      <span class="lbl">{t.noteBy(APP.developer, APP.name)}</span>
+      {t.note.map((para) => <p>{para}</p>)}
+    </aside>
+  </section>
+
+  <!-- SCREENS -->
+  <section class="sec container" id="screens">
+    <div class="sec-head">
+      <span class="lbl">{t.screens.lbl}</span>
+      <h2>{t.screens.h2}</h2>
+    </div>
+    <div class="shots">
+      {['01-session', '02-techniques', '03-statistics'].map((file, i) => (
+        <figure>
+          <img src={`/screenshots/${file}.png`} width="600" height="1300" loading="lazy" decoding="async" alt={t.screens.shots[i].alt} />
+          <figcaption>{t.screens.shots[i].caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <!-- PLATFORMS -->
+  <section class="sec container">
+    <div class="sec-head">
+      <span class="lbl">{t.platforms.lbl}</span>
+      <h2>{t.platforms.h2}</h2>
+    </div>
+    <div class="plat">
+      {t.platforms.items.map((p) => (
+        <div>
+          <span class="lbl">{p.label}</span>
+          <h3>{p.title}</h3>
+          <p>{p.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec container" id="faq">
+    <div class="sec-head">
+      <span class="lbl">{t.faq.lbl}</span>
+      <h2>{t.faq.h2}</h2>
+    </div>
+    <div class="faq">
+      {t.faq.items.map((f, i) => (
+        <details open={i === 0}>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- CLOSE -->
+  <section class="close">
+    <div class="container">
+      <h2>{t.close.h2}</h2>
+      <p>{t.close.p}</p>
+      <AppStoreBadge locale={locale} />
+      <div class="fine">{t.close.fine}</div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* --- hero --- */
+  .hero {
+    padding-top: var(--space-3xl);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+  .hero-copy { min-width: 0; }
+  /* .hero-orb sits on an element rendered by Orb.astro, so it is outside this
+     file's style scope — :global() is required or the rules are silently dead. */
+  .hero :global(.hero-orb) { justify-self: end; }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero :global(.hero-orb) { justify-self: start; }
+  }
+  .meta { display: flex; gap: 26px; flex-wrap: wrap; margin-bottom: var(--space-lg); }
+  .meta span {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+  .meta i { font-style: normal; color: var(--color-ink-2); }
+
+  h1 { font-size: clamp(34px, 5vw, 62px); line-height: 1.02; letter-spacing: -0.04em; max-width: 19ch; }
+  .c-in { color: var(--phase-inhale); }
+  .c-ho { color: var(--phase-hold); }
+  .c-ex { color: var(--phase-exhale); }
+
+  .lede { margin: var(--space-lg) 0 0; max-width: 54ch; font-size: 16.5px; color: var(--color-ink-2); line-height: 1.62; }
+  .cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: var(--space-xl); }
+
+  /* --- spine --- */
+  .spine { width: 100%; height: clamp(96px, 13vw, 168px); margin-top: var(--space-xl); }
+  .spine .trace { fill: none; stroke: url(#wg); stroke-width: 3.5; stroke-linecap: round; }
+  /* SVG gradient stops and fills are driven from CSS, not presentation
+     attributes — var() in an attribute value is not reliably supported. */
+  .spine .g-in { stop-color: var(--phase-inhale); }
+  .spine .g-ho { stop-color: var(--phase-hold); }
+  .spine .g-ex { stop-color: var(--phase-exhale); }
+  .spine .g-pa { stop-color: var(--phase-pause); }
+  .spine .d-in { fill: var(--phase-inhale); }
+  .spine .d-ho { fill: var(--phase-hold); }
+  .spine .d-ex { fill: var(--phase-exhale); }
+
+  .reading { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: var(--space-lg) 0 0; padding: 0; list-style: none; font-size: 14px; }
+
+  /* --- phase strip --- */
+  .phases {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--color-rule);
+    border-block: 1px solid var(--color-rule);
+  }
+  .ph { background: var(--color-bg); padding: 24px 22px 26px; position: relative; }
+  .ph::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--c); }
+  .ph-l {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--c);
+    margin-bottom: 11px;
+  }
+  .ph-v { display: block; font-family: var(--font-mono); font-size: 23px; margin-bottom: 7px; }
+  .ph p { margin: 0; font-size: 13px; color: var(--color-ink-2); line-height: 1.5; }
+
+  /* --- datasheet --- */
+  .sheet {
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
+  }
+  table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 13px; min-width: 640px; }
+  th {
+    text-align: left;
+    font-weight: 500;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+    padding: 13px 22px;
+    border-bottom: 1px solid var(--color-rule);
+    background: var(--color-tint);
+  }
+  td { padding: 14px 22px; border-bottom: 1px solid var(--color-rule-soft); vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  tr:hover td { background: var(--color-tint); }
+  .tname { display: flex; align-items: center; gap: 12px; white-space: nowrap; font-weight: 500; color: var(--color-ink); }
+  .tname a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--color-rule); }
+  .tname a:hover { border-color: currentColor; }
+  .tname em { width: 3px; height: 18px; border-radius: 2px; background: var(--c); font-style: normal; }
+  .tpat { color: var(--color-ink-2); letter-spacing: 0.06em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tfor { color: var(--color-ink-3); font-size: 12.5px; font-family: var(--font-body); letter-spacing: 0; }
+  .tfor-m { display: none; }
+  .ratio { display: flex; gap: 2px; height: 8px; min-width: 120px; }
+  .ratio i { display: block; border-radius: 1px; height: 100%; }
+  .ratio i.soft { opacity: 0.5; }
+
+  .legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 16px 22px;
+    border-top: 1px solid var(--color-rule);
+    background: var(--color-tint);
+  }
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+  .legend i { width: 11px; height: 11px; border-radius: 2px; }
+  .legend .scale { margin-left: auto; }
+
+  /* Narrow screens: two columns instead of a sideways scroll. The ratio bars go
+     (the pattern column states the same numbers) and "reach for it when" moves
+     under the technique name, where it still reads. */
+  @media (max-width: 700px) {
+    table { min-width: 0; }
+    .col-ratio, .cell-ratio, .col-when, .cell-when, .legend { display: none; }
+    .col-access, .cell-access { display: none; }
+    th, td { padding-inline: 14px; }
+    td { vertical-align: top; }
+    .tpat { white-space: nowrap; font-size: 12px; letter-spacing: 0.02em; }
+    .acc-m {
+      display: block;
+      margin-top: 6px;
+      font-weight: 500;
+      font-size: 10px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--color-ink-3);
+    }
+    .tfor-m {
+      display: block;
+      margin-top: 5px;
+      padding-left: 15px;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      letter-spacing: 0;
+      color: var(--color-ink-3);
+      line-height: 1.4;
+    }
+  }
+
+  /* --- readout --- */
+  .evid { display: grid; grid-template-columns: 1fr 0.92fr; gap: var(--space-xl); align-items: start; }
+  .panel {
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .panel-h {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 13px 20px;
+    border-bottom: 1px solid var(--color-rule);
+    background: var(--color-tint);
+  }
+  .panel-b { padding: 20px; }
+  .delta {
+    display: flex;
+    align-items: baseline;
+    gap: 15px;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    margin-top: 11px;
+  }
+  .delta .a { font-size: 27px; color: var(--color-ink-3); }
+  .delta .arw { font-size: 15px; color: var(--color-ink-3); }
+  .delta .b { font-size: 38px; font-weight: 500; letter-spacing: -0.02em; }
+  .delta .d { margin-left: auto; font-size: 20px; color: var(--phase-hold); font-weight: 500; }
+  .ecg { height: 56px; width: 100%; margin-top: 14px; }
+  .ecg path { fill: none; stroke: var(--phase-hold); stroke-width: 1.7; stroke-linejoin: round; }
+
+  .mini2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--color-rule); border-top: 1px solid var(--color-rule); }
+  .mini { background: var(--color-surface); padding: 16px 20px; }
+  .mv { display: block; font-family: var(--font-mono); font-size: 22px; letter-spacing: -0.01em; margin-top: 8px; }
+  .mv u { text-decoration: none; font-size: 12px; color: var(--color-ink-3); margin-left: 4px; }
+
+  .claims { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .claims li { display: flex; gap: 13px; font-size: 14.5px; color: var(--color-ink-2); line-height: 1.55; }
+  .claims b { color: var(--color-ink); font-weight: 600; }
+  .claims b a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--color-rule); }
+  .claims b a:hover { border-color: currentColor; }
+  .claims s { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: var(--color-brand); margin-top: 8px; text-decoration: none; }
+
+  /* --- platforms --- */
+  .plat {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--color-rule);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .plat > div { background: var(--color-surface); padding: 22px 20px; }
+  .plat h3 { font-size: 15px; margin: 10px 0 6px; letter-spacing: -0.01em; }
+  .plat p { margin: 0; font-size: 13px; color: var(--color-ink-2); line-height: 1.5; }
+
+  /* --- close --- */
+  .close {
+    margin-top: var(--space-3xl);
+    padding: var(--space-3xl) 0;
+    border-top: 1px solid var(--color-rule);
+    text-align: center;
+  }
+  .close h2 { font-size: clamp(26px, 3.6vw, 42px); margin-bottom: 14px; }
+  .close p { margin: 0 auto var(--space-lg); max-width: 46ch; color: var(--color-ink-2); font-size: 15.5px; }
+  .close .fine { margin-top: 18px; }
+
+  /* the quotable block: what an AI engine lifts if it stops reading here */
+  .answer {
+    margin: var(--space-md) 0 0;
+    max-width: 62ch;
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--color-ink-2);
+    padding-left: var(--space-md);
+    border-left: 2px solid var(--color-rule);
+  }
+
+  .spine-head {
+    margin: var(--space-2xl) 0 0;
+    max-width: var(--max-width);
+    padding: 0 var(--space-lg);
+    margin-inline: auto;
+    font-family: var(--font-display);
+    font-size: clamp(20px, 2.4vw, 28px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  @media (max-width: 880px) {
+    .evid { grid-template-columns: 1fr; }
+    .phases { grid-template-columns: 1fr 1fr; }
+    .plat { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .plat { grid-template-columns: 1fr; }
+    .shots { grid-template-columns: minmax(0, 1fr); max-width: 260px; }
+  }
+</style>

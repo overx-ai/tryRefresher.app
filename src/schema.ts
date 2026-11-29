@@ -35,13 +35,13 @@ export const appSchema = (site: string) => ({
   ],
 });
 
-export const breadcrumb = (site: string, name: string, path: string, home = 'Home') => ({
+export const breadcrumb = (
+  site: string, name: string, path: string, home = 'Home', homePath = '/', hub?: { name: string; path: string },
+) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: home, item: `${site}/` },
-    { '@type': 'ListItem', position: 2, name, item: `${site}${path}` },
-  ],
+  itemListElement: [{ name: home, path: homePath }, ...(hub ? [hub] : []), { name, path }]
+    .map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${site}${c.path}` })),
 });
 
 export const faqSchema = (faqs: { q: string; a: string }[], inLanguage = 'en-US') => ({

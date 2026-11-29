@@ -79,3 +79,13 @@ Native Spanish technique pages at `/es/{slug}`, self-canonical, no hreflang.
 | `/es/respiracion-cuadrada` | respiración cuadrada / respiración de caja | live 2026-11-02 (judge 80) |
 
 - Inbound links: see the de pilot note; the same `TOPIC_PEERS` fix applies (1 → 3 inbound each).
+
+## Language homes (2026-11-29)
+One home per app language: /de /es /fr /it /nl /pt /ru /tr /hi /ja /zh-hant, true twins of `/`
+in one hreflang group with x-default (the ffly pattern: its language homes bring most of its clicks).
+Copy is native per market (`src/i18n/home/{locale}.ts`), titles from local searches, technique
+names from the app's catalog. Independent judge 86 to 94, all pass. Next: one native article per
+new language (phase 2 of the plan), starting with the coherent / cohérence cardiaque topic, each
+joining the coherent TOPIC_PEERS group and linked from its own home. Recheck per-locale home
+impressions in GSC (browser) on 2026-12-13 and 2026-12-27; a home at 0 impressions after 3 months
+is pruned.

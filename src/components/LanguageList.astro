@@ -1,0 +1,12 @@
+---
+import { LANGUAGE_NAMES, LOCALES, LOCALE_KEYS, hreflangOf, pathFor, type Locale } from '../site-pages';
+export interface Props { current: Locale; inline?: boolean }
+const { current, inline = false } = Astro.props;
+const items = LOCALE_KEYS.map((l) => ({
+  name: LANGUAGE_NAMES[l],
+  attrs: { href: pathFor('', l), lang: LOCALES[l], hreflang: hreflangOf(l), 'aria-current': l === current ? 'true' : undefined },
+}));
+---
+{inline
+  ? items.map((i) => <a {...i.attrs}>{i.name}</a>)
+  : <ul>{items.map((i) => <li><a {...i.attrs}>{i.name}</a></li>)}</ul>}

@@ -23,6 +23,18 @@
 | https://tryrefresher.app/5-minute-box-breathing | 5 minute box breathing | 2026-11-18 | hold (2026-11-25: indexed; video not indexed, "not on a watch page"; title now says video) |
 | https://tryrefresher.app/4-7-8-breathing-for-sleep | 4-7-8 breathing for sleep | 2026-11-18 | hold (2026-11-25: page and video indexed) |
 | https://tryrefresher.app/4-2-6-2-breathing | 4-2-6-2 breathing | 2026-11-18 | hold (2026-11-25: page and video indexed) |
+| https://tryrefresher.app/de | Atemübungs-App: Box, 4-7-8 und 5,5 Atemzüge pro Minute (de, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 91) |
+| https://tryrefresher.app/es | App de respiración exacta al segundo: cuadrada, 4-7-8 (es, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 91) |
+| https://tryrefresher.app/fr | Appli de cohérence cardiaque, 5,5 respirations par minute (fr, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 94) |
+| https://tryrefresher.app/it | App di respirazione: quadrata, 4-7-8, 5,5 respiri al minuto (it, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 93) |
+| https://tryrefresher.app/nl | Ademhalingsapp: box, 4-7-8 en coherent op 5,5 per minuut (nl, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 88) |
+| https://tryrefresher.app/pt | Aplicativo de respiração: quadrada, 4-7-8 e 5,5 por minuto (pt, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 88) |
+| https://tryrefresher.app/ru | Приложение для дыхания: квадрат, 4-7-8, 5,5 вдоха в минуту (ru, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 87) |
+| https://tryrefresher.app/tr | Nefes egzersizi uygulaması: kutu, 4-7-8, dakikada 5,5 nefes (tr, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 90) |
+| https://tryrefresher.app/hi | सेकंड तक सटीक ब्रीदिंग ऐप, 5.5 सांस प्रति मिनट (hi, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 86) |
+| https://tryrefresher.app/ja | 秒単位で正確な呼吸法アプリ。コヒーレント呼吸は毎分5.5回 (ja, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 90) |
+| https://tryrefresher.app/zh-hant | 精準到秒的呼吸 App，共振呼吸每分鐘 5.5 次 (zh-hant, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 90) |
+| https://tryrefresher.app/techniques | breathing techniques (hub) | 2026-11-29 | — (new; middle breadcrumb level of every en technique page) |
 | https://tryrefresher.app/apple-watch-breathing-heart-rate | apple watch breathing heart rate | 2026-11-16 | hold (2026-11-25: discovered, never crawled; home link added) |
 
 Verdicts of 2026-11-25 were read in the Search Console browser UI (the API returns 403 from the

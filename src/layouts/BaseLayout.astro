@@ -3,8 +3,9 @@
 // hydration, no client JS, nothing a crawler has to wait for.
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { DEFAULT_LOCALE, LOCALES, pathFor, type Locale } from '../site-pages';
+import { DEFAULT_LOCALE, LOCALES, pathFor, siteOrigin, type Locale } from '../site-pages';
 import { APP } from '../app';
+import { CHROME } from '../i18n/chrome';
 import '../styles/global.css';
 
 export interface Props {
@@ -15,6 +16,9 @@ export interface Props {
   locale?: Locale;
   ogImage?: string;
   structuredData?: object[];
+  /** hreflang twins; only the home pages have any. */
+  alternates?: { hreflang: string; href: string }[];
+  ogType?: 'website' | 'article';
   noindex?: boolean;
 }
 
@@ -26,26 +30,30 @@ const {
   ogImage = '/og-image.jpg',
   structuredData = [],
   noindex = false,
+  alternates = [],
+  ogType = 'website',
 } = Astro.props;
 
-const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://tryrefresher.app';
+const site = siteOrigin(Astro.site);
 const lang = LOCALES[locale];
 const canonicalURL = `${site}${pathFor(slug, locale)}`;
 const fullTitle = title.includes(APP.name) ? title : `${title} | ${APP.name}`;
 const indexable = !noindex;
 
-// WebSite schema on the home page only, per Google guidance.
+// WebSite schema on the root home only: Google reads site names per domain, not per /{locale} home.
 const websiteSchema =
   slug === '' && locale === DEFAULT_LOCALE && indexable
     ? [{
         '@context': 'https://schema.org',
         '@type': 'WebSite',
         name: APP.name,
-        url: `${site}/`,
+        url: canonicalURL,
         inLanguage: lang,
       }]
     : [];
 const allStructuredData = [...websiteSchema, ...structuredData];
+// set:html is unescaped, so "<" becomes \u003c: no string in the data can close the script element.
+const jsonLd = (schema: object) => JSON.stringify(schema).replace(/</g, '\\u003c');
 ---
 
 <!DOCTYPE html>
@@ -60,9 +68,10 @@ const allStructuredData = [...websiteSchema, ...structuredData];
     ? <meta name="robots" content="noindex, nofollow" />
     : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
   {indexable && <link rel="canonical" href={canonicalURL} />}
+  {indexable && alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
 
   <!-- Open Graph -->
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={ogType} />
   <meta property="og:site_name" content={APP.name} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
@@ -96,12 +105,10 @@ const allStructuredData = [...websiteSchema, ...structuredData];
   <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0a0a0f" media="(prefers-color-scheme: dark)" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+  <link rel="preload" href="/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin />
 
   {allStructuredData.map((entry) => (
-    <script type="application/ld+json" set:html={JSON.stringify(entry)} />
+    <script type="application/ld+json" set:html={jsonLd(entry)} />
   ))}
 
   <!-- Empty on every indexable page. /r is the one filler: it rewrites the
@@ -110,11 +117,11 @@ const allStructuredData = [...websiteSchema, ...structuredData];
   <slot name="head" />
 </head>
 <body>
-  <a href="#main" class="skip-link">Skip to content</a>
-  <Header slug={slug} />
+  <a href="#main" class="skip-link">{CHROME[locale].skip}</a>
+  <Header slug={slug} locale={locale} />
   <main id="main">
     <slot />
   </main>
-  <Footer />
+  <Footer locale={locale} />
 </body>
 </html>

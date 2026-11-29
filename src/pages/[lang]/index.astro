@@ -1,0 +1,9 @@
+---
+import Home from '../../views/Home.astro';
+import { NON_DEFAULT_LOCALES, type Locale } from '../../site-pages';
+
+export const getStaticPaths = () => NON_DEFAULT_LOCALES.map((lang) => ({ params: { lang } }));
+
+const { lang } = Astro.params as { lang: Locale };
+---
+<Home locale={lang} />

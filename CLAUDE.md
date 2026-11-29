@@ -8,13 +8,15 @@ truth for copy, colours and claims.
 
 ## Tech Stack
 - Astro 4, `output: 'static'`, `trailingSlash: 'never'`. **One dependency: `astro`.**
-- **Zero client JavaScript.** No exceptions currently. Theme switching is pure CSS.
+- **Zero client JavaScript.** No exceptions currently. Theme switching is pure CSS; the language
+  switcher is a `<details>` disclosure.
 - **Video is click-to-play, nothing from YouTube before the click.** `VideoEmbed.astro` is a
   `youtube-nocookie.com` iframe whose `srcdoc` holds a self-hosted poster (`public/video/<id>.jpg`,
   a frame of the session, never the channel thumbnail) and a play link. Videos and our own names
   for them live in `src/videos.ts`; a page opts in with the `video` prop on `TechniqueLayout`.
-- Deploy: `git push origin master` → Vercel auto-builds. Config is `vercel.json`, two keys
-  plus the `/download` redirect.
+- Deploy: `git push origin master` → Vercel auto-builds. Config is `vercel.json`: redirects,
+  the `/r` rewrite, immutable caching on `/_astro` and `/fonts` (font files are not hashed, so a
+  replaced font needs a new file name) and the `Speculation-Rules` header.
 
 ## Critical Conventions
 - **Register every page in `src/site-pages.ts`.** It drives the sitemap and the canonical
@@ -30,12 +32,17 @@ truth for copy, colours and claims.
   cut as of 2026-09-03: the copy here names `tryrefresher.app` as the canonical host and carries an
   HRV clause the old site does not. **Re-extracting would silently restore the old domain and drop
   the HRV clause.** Edit the JSON here; port changes *to* the old site if it ever needs them.
-- **Native pages per locale, never translated.** English is the default; `de` and `es` are the
-  pilot. A localized page is written from its own locale's keyword research, lives at
-  `/{locale}/{slug}`, and is registered in `SITE_PAGES` with `locale`. It is self-canonical with
-  **no hreflang**: hreflang is only for true twins (the same page in two languages), and there
-  are none today. Technique-page UI strings live in `src/layouts/technique-strings.ts`. Do not
-  add an i18n library.
+- **Every app language has a home; articles are native per locale.** The twelve homes
+  (`/`, `/de`, `/es`, `/fr`, `/it`, `/nl`, `/pt`, `/ru`, `/tr`, `/hi`, `/ja`, `/zh-hant`) are true
+  twins: one hreflang group plus `x-default`, in `<head>` and the sitemap (`homeAlternates` in
+  `src/site-pages.ts`). They render `src/views/Home.astro`; copy is `src/i18n/home.ts` (en) and
+  `src/i18n/home/{locale}.ts`, each written natively from that market's searches and the app's own
+  terms (`Localizable.xcstrings`), never translated. Header, footer and badge strings are
+  `src/i18n/chrome.ts`. Articles (`de`, `es` today, `ArticleLocale`) are written from their own
+  keyword research, live at `/{locale}/{slug}`, are self-canonical with **no hreflang**, and use
+  `src/layouts/technique-strings.ts`. English technique pages sit under the `/techniques` hub
+  (breadcrumb Home > Techniques > page). Legal, support and press stay English-only. Do not add
+  an i18n library.
 
 ## Copy rules — these are not stylistic, they are the positioning
 
@@ -100,7 +107,8 @@ technique in `src/app.ts` so the homepage datasheet links to it, run `/seo` on t
   inhale/hold/exhale/pause; the light values in `global.css` were darkened from the dark
   ones. If the app ever ships real light variants, replace them.
 - Type: system rounded stack (the app is SF Pro `design: .rounded`, 74 call sites) for
-  display, IBM Plex Mono for every label, value and table cell. One webfont.
+  display, IBM Plex Mono for every label, value and table cell. One webfont, self-hosted in
+  `public/fonts` (latin and cyrillic subsets, the 400 latin file preloaded); no Google Fonts request.
 - Never declare a colour only inside a media or `[data-theme]` block — it would be undefined
   in the un-stamped default state. Tokens first, always.
 - `og:image:width/height` in `BaseLayout` are hardcoded to match `public/og-image.jpg`

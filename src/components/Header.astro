@@ -1,27 +1,37 @@
 ---
 import Orb from './Orb.astro';
+import LanguageList from './LanguageList.astro';
 import { APP } from '../app';
-export interface Props { slug?: string }
-const { slug = '' } = Astro.props;
+import { CHROME } from '../i18n/chrome';
+import { DEFAULT_LOCALE, pathFor, type Locale } from '../site-pages';
+export interface Props { slug?: string; locale?: Locale }
+const { slug = '', locale = DEFAULT_LOCALE } = Astro.props;
+const c = CHROME[locale];
+const home = pathFor('', locale);
+const anchor = (id: string) => `${home}#${id}`;
 const nav = [
-  { key: 'techniques', href: '/#techniques', label: 'Techniques' },
-  { key: 'evidence', href: '/#evidence', label: 'Evidence' },
-  { key: 'support', href: '/support', label: 'Support' },
+  { key: 'techniques', href: locale === DEFAULT_LOCALE ? '/techniques' : anchor('techniques'), label: c.nav.techniques },
+  { key: 'evidence', href: anchor('evidence'), label: c.nav.evidence },
+  { key: 'support', href: '/support', label: c.nav.support },
 ];
 ---
 <header class="site-nav">
   <div class="container nav-in">
-    <a class="mark" href="/">
+    <a class="mark" href={home}>
       <Orb size="26px" />
       <span class="wm">{APP.name}</span>
     </a>
-    <span class="sub">Breathing &amp; HRV</span>
+    <span class="sub">{c.sub}</span>
     <span class="sp"></span>
     <nav aria-label="Main">
       {nav.map((n) => (
         <a href={n.href} aria-current={n.key === slug ? 'page' : undefined}>{n.label}</a>
       ))}
     </nav>
+    <details class="lang">
+      <summary aria-label={c.language}>{locale === 'zh-hant' ? '繁中' : locale.toUpperCase()}</summary>
+      <LanguageList current={locale} />
+    </details>
   </div>
 </header>
 
@@ -54,7 +64,32 @@ const nav = [
     text-decoration: none;
   }
   nav a:hover, nav a[aria-current='page'] { color: var(--color-ink); }
+  /* A native disclosure, so the switcher needs no script. */
+  .lang { position: relative; }
+  .lang summary {
+    list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--color-ink-2); border: 1px solid var(--color-rule); border-radius: 999px; padding: 4px 10px;
+  }
+  .lang summary::-webkit-details-marker { display: none; }
+  .lang summary::after {
+    content: ''; width: 6px; height: 6px; border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg);
+  }
+  .lang[open] summary, .lang summary:hover { color: var(--color-ink); }
+  .lang :global(ul) {
+    position: absolute; right: 0; top: calc(100% + 8px); z-index: 50; margin: 0; padding: 6px;
+    list-style: none; background: var(--color-bg); border: 1px solid var(--color-rule); border-radius: 10px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px 4px; min-width: 250px;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  }
+  .lang :global(a) { display: block; padding: 7px 10px; border-radius: 6px; font-size: 14px; color: var(--color-ink-2); text-decoration: none; }
+  .lang :global(a:hover), .lang :global(a[aria-current]) { color: var(--color-ink); background: var(--color-rule-soft); }
+  /* On narrow screens the pill can wrap to either edge, so the menu spans the header row instead. */
   @media (max-width: 720px) {
+    .nav-in { position: relative; }
+    .lang { position: static; }
+    .lang :global(ul) { left: var(--space-lg); right: var(--space-lg); min-width: 0; }
     .sub { display: none; }
     nav { gap: 16px; }
   }
@@ -62,6 +97,7 @@ const nav = [
      links take their own row rather than widen the page. */
   @media (max-width: 420px) {
     .sp { flex-basis: 100%; height: 0; }
-    nav { width: 100%; justify-content: space-between; gap: 10px; }
+    nav { flex: 1; justify-content: space-between; gap: 10px; }
+
   }
 </style>

@@ -1,0 +1,85 @@
+---
+// The hub between home and every English technique page: one crawlable list, and the middle
+// level of each page's breadcrumb. A new English page gets a row here.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AppStoreBadge from '../components/AppStoreBadge.astro';
+import { breadcrumb } from '../schema';
+import { CHROME } from '../i18n/chrome';
+import { DEFAULT_LOCALE, registeredPath, siteOrigin, type Slug } from '../site-pages';
+
+const site = siteOrigin(Astro.site);
+const path = registeredPath('techniques', DEFAULT_LOCALE);
+const page = (slug: Slug, name: string, body: string) =>
+  ({ href: registeredPath(slug, DEFAULT_LOCALE), name, body });
+
+const groups = [
+  {
+    h2: 'Patterns on a pacer',
+    items: [
+      page('box-breathing-app', 'Box breathing', 'Four in, four held, four out, four held, with a hold at both ends.'),
+      page('4-7-8-breathing-app', '4-7-8 breathing', 'Four in, seven held, eight out. The longest exhale of the fixed patterns.'),
+      page('coherent-breathing-app', 'Coherent breathing', '5.5 seconds in and 5.5 out, adjustable from 3 to 10 seconds per phase.'),
+      page('ice-and-fire-power-breathing-app', 'Ice & Fire Power', 'Rounds of 30 power breaths, then retention holds of 60, 90 and 90 seconds.'),
+    ],
+  },
+  {
+    h2: 'Sessions on video',
+    items: [
+      page('5-minute-box-breathing', '5 minute box breathing', '18 rounds at 4-4-4-4, start to finish on video.'),
+      page('4-7-8-breathing-for-sleep', '4-7-8 breathing for sleep', 'A 10-minute session to follow in bed.'),
+      page('4-2-6-2-breathing', '4-2-6-2 breathing', 'Four in, two held, six out, two held, for 10 minutes.'),
+      page('paced-breathing', 'Paced breathing', 'About 6 breaths a minute, such as 4 seconds in and 6 out.'),
+    ],
+  },
+  {
+    h2: 'Heart rate and HRV',
+    items: [
+      page('hrv-breathing-app', 'HRV breathing app', 'Paced breathing at 5.5 a minute, heart rate before and after, and a 30-day HRV trend.'),
+      page('resonance-frequency-breathing', 'Resonance frequency breathing', 'The pace where your heart rate swings most, often 4.5 to 7 breaths a minute.'),
+      page('apple-watch-breathing-heart-rate', 'Apple Watch breathing heart rate', 'Where Apple Watch shows heart rate after a Breathe session, and what it cannot show.'),
+    ],
+  },
+];
+
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: groups.flatMap((g) => g.items).map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, url: `${site}${it.href}` })),
+};
+---
+
+<BaseLayout
+  title="Breathing techniques, timed to the second"
+  description="Box breathing, 4-7-8, coherent breathing at 5.5 a minute, Ice & Fire Power, sessions on video and how heart rate fits in. Every Refresher technique page in one place."
+  slug="techniques"
+  structuredData={[itemList, breadcrumb(site, CHROME.en.nav.techniques, path)]}
+>
+  <section class="hub container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Refresher</a><span>/</span><span>{CHROME.en.nav.techniques}</span></nav>
+    <h1>Breathing techniques, timed to the second.</h1>
+    <p class="lede">Each page gives the pattern in seconds, when to reach for it, and how Refresher runs it on iPhone and Apple Watch.</p>
+    {groups.map((g) => (
+      <section>
+        <h2>{g.h2}</h2>
+        <ul>
+          {g.items.map((it) => (
+            <li><a href={it.href}>{it.name}</a><p>{it.body}</p></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <div class="cta"><AppStoreBadge /><span class="fine">7-day free trial</span></div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hub { padding-top: var(--space-3xl); display: grid; gap: var(--space-xl); }
+  h1 { text-wrap: balance; }
+  .lede { max-width: 62ch; color: var(--color-ink-2); }
+  h2 { font-size: 1.15rem; margin-bottom: var(--space-md); }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--space-md) var(--space-xl); }
+  li { border-top: 1px solid var(--color-rule); padding-top: var(--space-sm); }
+  li a { font-weight: 600; }
+  li p { margin: 4px 0 0; color: var(--color-ink-2); font-size: 0.95rem; }
+  .cta { display: flex; gap: var(--space-md); align-items: center; flex-wrap: wrap; }
+</style>

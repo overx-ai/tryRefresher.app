@@ -1,5 +1,6 @@
 import type { TECHNIQUES } from '../app';
-import type { Locale } from '../site-pages';
+import type { ArticleLocale } from '../site-pages';
+import { assertSameShape } from '../i18n/shape';
 
 type Access = (typeof TECHNIQUES)[number]['access'];
 
@@ -8,6 +9,7 @@ export interface TechniqueStrings {
   home: string;
   byline: (developer: string, app: string) => string;
   minRead: (minutes: number) => string;
+  updated: (date: string) => string;
   developerOf: (developer: string, app: string) => string;
   freeTrial: string;
   closeFine: string;
@@ -29,12 +31,13 @@ export interface TechniqueStrings {
   otherLength: (length: string) => string;
 }
 
-export const TECHNIQUE_STRINGS: Record<Locale, TechniqueStrings> = {
+export const TECHNIQUE_STRINGS: Record<ArticleLocale, TechniqueStrings> = {
   en: {
     breadcrumbLabel: 'Breadcrumb',
     home: 'Home',
     byline: (developer, app) => `By ${developer}, developer of ${app}`,
     minRead: (minutes) => `${minutes} min read`,
+    updated: (date) => `Updated ${date}`,
     developerOf: (developer, app) => `${developer}, developer of ${app}`,
     freeTrial: '7-day free trial',
     closeFine: '7-day free trial · No ads · No account',
@@ -60,6 +63,7 @@ export const TECHNIQUE_STRINGS: Record<Locale, TechniqueStrings> = {
     home: 'Startseite',
     byline: (developer, app) => `Von ${developer}, Entwickler von ${app}`,
     minRead: (minutes) => `${minutes} Min. Lesezeit`,
+    updated: (date) => `Aktualisiert am ${date}`,
     developerOf: (developer, app) => `${developer}, Entwickler von ${app}`,
     freeTrial: '7 Tage kostenlos testen',
     closeFine: '7 Tage kostenlos testen · Keine Werbung · Kein Konto',
@@ -85,6 +89,7 @@ export const TECHNIQUE_STRINGS: Record<Locale, TechniqueStrings> = {
     home: 'Inicio',
     byline: (developer, app) => `Por ${developer}, desarrollador de ${app}`,
     minRead: (minutes) => `${minutes} min de lectura`,
+    updated: (date) => `Actualizado el ${date}`,
     developerOf: (developer, app) => `${developer}, desarrollador de ${app}`,
     freeTrial: 'Prueba gratis de 7 días',
     closeFine: 'Prueba gratis de 7 días · Sin anuncios · Sin cuenta',
@@ -106,3 +111,5 @@ export const TECHNIQUE_STRINGS: Record<Locale, TechniqueStrings> = {
     otherLength: (length) => `Versión de ${length}`,
   },
 };
+
+for (const [l, strings] of Object.entries(TECHNIQUE_STRINGS)) assertSameShape(TECHNIQUE_STRINGS.en, strings, `technique-strings.${l}`);

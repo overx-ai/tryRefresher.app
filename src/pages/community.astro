@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteOrigin } from '../site-pages';
 
-const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://tryrefresher.app';
+const site = siteOrigin(Astro.site);
 
 // Mirrors the roadmap-api `shipped` ideas for the refresher tenant. Add a row when an idea is
 // marked shipped there; the votes are the count at the moment it shipped.

@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteOrigin } from '../site-pages';
 import { APP } from '../app';
 import content from '../data/support.json';
 
-const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://tryrefresher.app';
+const site = siteOrigin(Astro.site);
 
 const faqSchema = {
   '@context': 'https://schema.org',

@@ -4,7 +4,14 @@ Single source of truth for every claim the site makes about the app. Update in t
 as the product change. Verified against `/Users/user/JACK/0E-extensions/JustBreathe` on
 2026-09-02.
 
-## ⚠️ The site describes 2.0.0, which is not on the App Store yet
+## Store status, 2026-11-29
+
+The store serves **3.1.2** (released 2026-11-25) in the twelve UI languages listed under
+Features. 3.1.x features beyond the language list (ASMR voice per language, custom nickname,
+the reworded HRV science strings) are not yet verified for this file; do not claim them until
+they are.
+
+## History: the site described 2.0.0 before it shipped
 
 The store today serves **`Refresher: Breathing & Focus` 1.5.0** (released 2026-08-25): 18 voices,
 5 UI languages, and a description still carrying "Optimize heart rate variability". The whole
@@ -90,8 +97,9 @@ A breathing pacer accurate to the second, for people who already know the techni
 - **HealthKit** mindfulness-minute logging; **iCloud** sync of the user's own data.
 - **Apple Watch** standalone app, **Live Activities**, **Home Screen widgets**, a Focus Filter.
 - Statistics, streaks, badges, leaderboard, a global community feed (consent-gated).
-- 7 app UI languages: en, de, es, fr, nl, pt, ru (fr/nl are 2.0.0). 10 App Store locales
-  shipped; `nl` metadata exists on disk but is untracked and is **not** an 11th shipped locale.
+- App UI in en, de, es, fr, it, nl, pt, ru, tr, hi, ja and zh-Hant (live in 3.1.2, iTunes lookup
+  2026-11-29; it/tr/ja/zh-Hant/hi from app specs 087 and 089). The Hindi app name stays in Latin
+  script. Never print the count of languages (no-inventory rule).
 - Zen Mode (no gamification) and Growth Mode (XP, badges, challenges, leaderboard), chosen by
   the onboarding quiz and switchable in Settings.
 - Free tier, by qualifying session (≥60 s): all five always-available techniques unlimited; one
