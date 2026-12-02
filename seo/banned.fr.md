@@ -35,3 +35,12 @@ Add one line per new pattern. Editors: remove or rewrite; never just soften.
 - « pacer » dans le texte → métronome respiratoire
 - « box breathing » seul → respiration carrée (le terme anglais une fois au plus, pour la requête)
 - majuscule à chaque mot d'un titre : premier mot seulement
+
+## Trouvé en écrivant /fr/coherence-cardiaque-exercice (2026-12-02)
+- « pour que / afin de » collé à une décision produit : un motif qui n'est ni dans product.md ni dans experience.md ne s'écrit pas
+- Plusieurs H2 en « X : Y » sur la même page : un seul au plus
+- Cadre médical par ricochet : « protocole » (hors citation), « bénéfices prouvés », « patients »
+- Jeux de mots sur « cœur »
+- « sans arrêt » pour « sans pause » (veut dire « continuellement ») ; « tient à » pour « est de » (veut dire « est causé par »)
+- La même tournure reprise d'une section à l'autre (« d'une personne à l'autre » quatre fois) : une fois, puis reformuler
+- « Premium » trois fois dans une phrase
