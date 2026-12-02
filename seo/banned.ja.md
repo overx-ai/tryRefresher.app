@@ -31,3 +31,9 @@ Add one line per new pattern. Editors: remove or rewrite; never just soften.
 - English comma lists ending in 「、そして」; one 「そして」 per paragraph at most
 - 「〜ではなく、〜です」 as a rhythm device (Not X, but Y)
 - Three sentences in a row ending in 〜ます。 with the same verb
+
+## /ja/coherence-kokyuho で見つけたもの (2026-12-02)
+- 「音声ガイド」: アプリの設定名に「ガイド」が入っていても、サイトでは「音声」か、何をするかを書く（各フェーズを数える音声）
+- カタカナの固有名詞の中の半角スペース（ナショナル ジオグラフィック）→ ナショナルジオグラフィック
+- Hz を毎回「1分間にN回」に言い換える繰り返し: 一度換算したら、あとは参照する
+- 出典タイトルの罫線ダッシュ（「呼吸と健康 ─ …」）は em ダッシュの検査をすり抜ける: 引用ではコロンに置き換える
