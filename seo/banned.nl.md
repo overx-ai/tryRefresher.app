@@ -32,3 +32,8 @@ Add one line per new pattern. Editors: remove or rewrite; never just soften.
 - Hoofdletter bij elk woord in koppen: alleen het eerste woord en eigennamen
 - Engelse woordvolgorde met de bijzin voorop in elke zin; in de hoofdzin staat het werkwoord op de tweede plaats
 - "pacer" als Nederlands woord: zeg "tempo" of "het beeld"
+
+## Gevonden bij /nl/hartcoherentie-ademhaling (2026-12-02)
+- Verboden stammen in eigennamen ("Fysiotherapeutisch Instituut" bevat *therap*): noem de bron naar soort ("een fysiopraktijk in Arnhem"), de volle naam alleen in de URL
+- Medische functietitels ("neuroloog") trekken de pagina in een medisch kader: noem de persoon en het medium
+- Een bron buiten haar bereik citeren (een oordeel over onderzoek naar slaap als oordeel over hartcoherentie)
