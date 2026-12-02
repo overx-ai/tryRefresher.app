@@ -29,3 +29,8 @@ Add one line per new pattern. Editors: remove or rewrite; never just soften.
 - 「讓你能夠」「使你可以」 → 「可以」
 - 「不是 X，而是 Y」 as a rhythm device
 - English list order with 和 before every last item; prefer 、 and one 與 or 和
+
+## 寫 /zh-hant/xiezhenshi-huxi 時發現（2026-12-02）
+- 台灣來源把 App 的語音提示叫「引導」（磬聲與鼓聲的引導）：改寫成「提示」，不要沿用「引導」
+- 「共振頻率」可以用；來源裡的「共振呼吸頻率」「治療師」在 supports 文字中要改寫，因為來源清單也會公開
+- 「免費」之後，下一句就要接節奏滑桿的限制，中間不能插別的句子
