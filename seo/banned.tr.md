@@ -33,3 +33,8 @@ Add one line per new pattern. Editors: remove or rewrite; never just soften.
 - "tarafından" ile kurulan edilgen zincirler ("uygulama tarafından gösterilir") → etken ya da düz edilgen
 - Başlıkta her kelimenin büyük harfle başlaması: yalnızca ilk kelime ve özel adlar
 - "sen" ile "siz"i aynı sayfada karıştırmak
+
+## /tr/koherent-nefes yazılırken bulundu (2026-12-02)
+- HowTo adımında "Sakin ol": "sakinleş" yasağına çok yakın; "Acele etme" yaz
+- Türkçe sağlık sayfasının sonuç listesini (HRV artışı, depresyon) tekniğin tanımıyla birlikte taşımak: yalnız tanımı ve sayıları alıntıla
+- Kaynağın kendi hedefiyle çelişen saniye hesabını ("5 sayıda al/ver" ve "dakikada 5 nefes") ikisi de doğruymuş gibi tekrarlamak: hesabı açıkça yaz
