@@ -47,7 +47,7 @@ export const SITE_PAGES = [
   { slug: '4-7-8-breathing-for-sleep', lastmod: '2026-11-18' },
   { slug: '4-2-6-2-breathing', lastmod: '2026-11-18' },
   { slug: 'kohaerentes-atmen',      lastmod: '2026-12-02', locale: 'de' },
-  { slug: 'box-atmung-app',         lastmod: '2026-11-23', locale: 'de' },
+  { slug: 'box-atmung-app',         lastmod: '2026-12-02', locale: 'de' },
   { slug: 'resonanzatmung',         lastmod: '2026-11-23', locale: 'de' },
   { slug: 'respiracion-coherente',  lastmod: '2026-12-02', locale: 'es' },
   { slug: 'respiracion-cuadrada',   lastmod: '2026-11-02', locale: 'es' },

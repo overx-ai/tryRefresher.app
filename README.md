@@ -65,7 +65,7 @@ for p in index 404 press/index privacy/index support/index terms/index box-breat
 done
 
 # sitemap matches the manifest, no trailing-slash URLs
-grep -o '<loc>' dist/sitemap.xml | wc -l          # expect 21
+grep -o '<loc>' dist/sitemap.xml | wc -l          # expect one per SITE_PAGES entry (43 on 2026-12-02)
 grep -o '<loc>[^<]*/</loc>' dist/sitemap.xml | grep -v 'app/</loc>'   # expect nothing
 
 # video pages: one player, one VideoObject, nothing from YouTube before the click
@@ -79,7 +79,7 @@ done
 
 # head gates
 grep -c 'rel="canonical"' dist/index.html         # expect 1
-grep -r 'hreflang' dist/ && echo "FAIL: hreflang only for true twins (none today)"
+grep -rl 'rel="alternate" hreflang' dist --include='*.html' | wc -l   # expect 12: the language homes, never an article
 grep -c 'noindex, nofollow' dist/404.html         # expect 1
 
 # real App Store link, not a placeholder

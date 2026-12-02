@@ -38,13 +38,14 @@ export interface Props {
   faqs: { q: string; a: string }[];
   /** Assigned from seo/clusters.md. */
   siblings: { slug: Slug; anchor: string }[];
-  sources: { url: string; supports: string }[];
+  /** `label` names the source when its address reads badly on the page; defaults to the host. */
+  sources: { url: string; supports: string; label?: string }[];
   closeH2: string;
   closeP: string;
   /** Breadcrumb label when the page is not named after its technique. */
   crumb?: string;
   /** Explainer articles: Article schema and a byline instead of the hero CTA and datasheet. */
-  article?: { datePublished: string; dateModified: string };
+  article?: { datePublished: string };
   /** One session from the channel, embedded under the short answer. `more` is linked, not embedded. */
   video?: { main: VideoKey; more?: VideoKey };
 }
@@ -81,6 +82,7 @@ const homePath = pathFor('', locale);
 const hub = locale === DEFAULT_LOCALE ? { name: CHROME[locale].nav.techniques, path: registeredPath('techniques', locale) } : undefined;
 const formatDate = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString(lang, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const sourceLabel = (s: Props['sources'][number]) => s.label ?? new URL(s.url).hostname.replace(/^www\./, '');
 
 const howToSchema = {
   '@context': 'https://schema.org',
@@ -101,7 +103,7 @@ const howToSchema = {
   locale={locale}
   ogType={p.article ? 'article' : 'website'}
   structuredData={[
-    ...(p.article ? [articleSchema(site, { headline: p.title, description: p.description, path, inLanguage: lang, ...p.article })] : []),
+    ...(p.article ? [articleSchema(site, { headline: p.title, description: p.description, path, inLanguage: lang, ...p.article, dateModified: lastmod })] : []),
     ...(video ? [videoSchema(site, video)] : []),
     appSchema(site), faqSchema(p.faqs, lang), howToSchema, breadcrumb(site, crumb, path, ui.home, homePath, hub),
   ]}
@@ -228,7 +230,7 @@ const howToSchema = {
     <section class="sec container sources">
       <span class="lbl">{ui.sources}</span>
       <ul>
-        {p.sources.map((s) => <li><a href={s.url} rel="noopener">{s.url.replace(/^https?:\/\/(www\.)?/, '')}</a> <span>{s.supports}</span></li>)}
+        {p.sources.map((s) => <li><a href={s.url} rel="noopener">{sourceLabel(s)}</a> <span>{s.supports}</span></li>)}
       </ul>
     </section>
   )}

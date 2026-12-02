@@ -37,7 +37,11 @@ const {
 const site = siteOrigin(Astro.site);
 const lang = LOCALES[locale];
 const canonicalURL = `${site}${pathFor(slug, locale)}`;
-const fullTitle = title.includes(APP.name) ? title : `${title} | ${APP.name}`;
+// Google cuts titles near 60 characters; the brand suffix goes only where it fits.
+const TITLE_MAX = 60;
+const suffix = ` | ${APP.name}`;
+const addSuffix = !title.includes(APP.name) && title.length + suffix.length <= TITLE_MAX;
+const fullTitle = addSuffix ? title + suffix : title;
 const indexable = !noindex;
 
 // WebSite schema on the root home only: Google reads site names per domain, not per /{locale} home.
