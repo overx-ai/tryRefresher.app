@@ -35,3 +35,10 @@ Add one line per new pattern. Editors: remove or rewrite; never just soften.
 - "impattare" → "incidere su"
 - "pacer" nel testo → "metronomo del respiro"
 - maiuscola su ogni parola del titolo: solo la prima e i nomi propri
+
+## Trovato scrivendo /it/coerenza-cardiaca-esercizi (2026-12-02)
+- "in pratica" come intercalare: rimette "pratica" come sostantivo; "percorso" come etichetta d'interfaccia (sa di journey)
+- "con calma" nei passi del HowTo: suona come l'aggancio "rilassati"; usare "piano"
+- Orari delle tre sessioni del 365 presi da fonti francesi: se la fonte italiana non li dà, non darli
+- Calchi: "il ritmo è l'esercizio intero", "per definizione", "il cursore è libero … poi passa a Premium" → "gratuito … poi richiede Premium"
+- "La voce di Wikipedia in italiano": sguardo da fuori, basta "Wikipedia"
