@@ -26,6 +26,9 @@
 | https://tryrefresher.app/fr/coherence-cardiaque-exercice | cohérence cardiaque exercice (fr) | 2026-12-02 | new (judge 87) |
 | https://tryrefresher.app/pt/coerencia-cardiaca | coerência cardíaca como fazer (pt) | 2026-12-02 | new (judge 82) |
 | https://tryrefresher.app/ru/kogerentnoe-dyhanie | когерентное дыхание (ru) | 2026-12-02 | new (judge 84) |
+| https://tryrefresher.app/it/coerenza-cardiaca-esercizi | coerenza cardiaca esercizi (it) | 2026-12-02 | new (judge 83) |
+| https://tryrefresher.app/nl/hartcoherentie-ademhaling | hartcoherentie ademhaling (nl) | 2026-12-02 | new (judge 85) |
+| https://tryrefresher.app/tr/koherent-nefes | koherent nefes (tr) | 2026-12-02 | new (judge 86) |
 | https://tryrefresher.app/de | Atemübungs-App: Box, 4-7-8 und 5,5 Atemzüge pro Minute (de, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 91) |
 | https://tryrefresher.app/es | App de respiración exacta al segundo: cuadrada, 4-7-8 (es, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 91) |
 | https://tryrefresher.app/fr | Appli de cohérence cardiaque, 5,5 respirations par minute (fr, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 94) |

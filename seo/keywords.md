@@ -199,3 +199,55 @@ the technique with an app's pacer.
 | когерентное дыхание таймер онлайн | ru | technique | tool | low (est., not measured) | Online trainers; weak fit for an app page | idea |
 | дыхание по квадрату | ru | technique | how-to | med (est., not measured) | lifehacker.ru, t-j.ru and similar. Fit: "Box. I fixed box at 4-4-4-4" | idea |
 | дыхание 4-7-8 | ru | technique | how-to | med (est., not measured) | Sleep framing dominates. Fit: "4-7-8. the ratio is the method" | idea |
+
+## it research (2026-12-02, `/seo write --lang it`)
+
+Native seed terms, searched in Italian on google.it (`hl=it`, `gl=it`, the owner's browser): respirazione coerente,
+coerenza cardiaca esercizi; autocomplete for "coerenza cardiaca". Italians search "coerenza cardiaca", not the app's
+"Respirazione coerente". Volumes were **not measured**. No People Also Ask box was shown.
+
+What the Italian SERP looks like: YouTube timer videos (Repubblica e Cantone Ticino), it.wikipedia, ixcoach, klinikos.eu,
+an Italian biovie.fr page, online timers (chutex), stress-framed blogs. Everything teaches 6/min, 5 s + 5 s; nobody
+mentions 5,5 and none is an app page.
+
+| keyword | Locale | cluster | intent | volume (estimated) | competition note | status |
+|---|---|---|---|---|---|---|
+| coerenza cardiaca esercizi | it | technique | how-to | med (est., not measured) | YouTube timers, klinikos.eu, biovie.fr (it), online timers; nobody explains 5,5. Fit: the 5.5 s default decision | published 2026-12-02 → /it/coerenza-cardiaca-esercizi (judge 83) |
+| coerenza cardiaca come si fa | it | technique | how-to | low (est., not measured) | Single autocomplete tail, same pages rank; covered by the answer and FAQ 1 | idea |
+| coerenza cardiaca 365 | it | technique | definition | med (est., not measured) | Book and PDF intent (O'Hare, Macro); covered as an H2 and FAQ, no separate page | idea |
+| coerenza cardiaca app | it | technique | product-page | low-med (est., not measured) | App Store listings; belongs to the /it home | idea |
+| respirazione coerente | it | technique | definition | low (est., not measured) | Autocomplete only "respirazione risonante o coerente"; it.wikipedia, ixcoach, neurae | idea |
+
+## nl research (2026-12-02, `/seo write --lang nl`)
+
+Native seed terms, searched in Dutch on google.nl (`hl=nl`, `gl=nl`): hartcoherentie ademhaling; autocomplete for
+"hartcoherentie" (oefening, training, ademhaling, app). Dutch and Flemish searchers say "hartcoherentie"; the app's name is
+"Coherente ademhaling". Volumes were **not measured**. No People Also Ask box; "Mensen zoeken ook naar" captured.
+
+What the Dutch SERP looks like: gezondheid.be, gezondheidenwetenschap.be, practice pages (ademregie.nl, psyned.nl,
+fysio-instituut.nl, blijvenademen.be), a YouTube exercise. Sources split equal phases vs 4 in / 6 out; nobody explains 5,5.
+
+| keyword | Locale | cluster | intent | volume (estimated) | competition note | status |
+|---|---|---|---|---|---|---|
+| hartcoherentie ademhaling | nl | technique | how-to / definition | med (est., not measured) | Flemish and Dutch practice pages plus gezondheid.be; none explains 5,5. Fit: the 5.5 s default decision | published 2026-12-02 → /nl/hartcoherentie-ademhaling (judge 85) |
+| hartcoherentie oefening | nl | technique | how-to / video | med (est., not measured) | Autocomplete pulls YouTube and "4 6 uit" videos | idea |
+| hartcoherentie hoeveel ademhalingen per minuut | nl | explainer | definition | low (est., not measured) | Covered by the page's FAQ; thin results | idea |
+| hartcoherentie oefeningen 4 6 | nl | technique | how-to | low (est., not measured) | 4 in / 6 out tail: Coherente ademhaling cannot do it, Verlengde uitademing can | idea |
+| hartcoherentie app | nl | technique | product-page | low-med (est., not measured) | Belongs to the /nl home | idea |
+
+## tr research (2026-12-02, `/seo write --lang tr`)
+
+Native seed terms, searched in Turkish on google.com.tr (`hl=tr`, `gl=tr`): koherent nefes, uyumlu nefes, tutarlı nefes,
+rezonans nefesi. The names vary; "uyumlu nefes" is the app's own. Volumes were **not measured**. No People Also Ask box.
+
+What the Turkish SERP looks like: Instagram reels, machine-translated English pages (breathball, verywellmind), a YouTube
+explainer (Ayurveda Enstitü), Medicana's listicle section (5 counts in, 5 out, "dakikada 5 nefes"), hospital pages. Thin
+native supply; nobody explains 5,5.
+
+| keyword | Locale | cluster | intent | volume (estimated) | competition note | status |
+|---|---|---|---|---|---|---|
+| koherent nefes | tr | technique | how-to / definition | low-med (est., not measured) | Medicana's section, reels, machine-translated pages. Gap: Medicana's 5 counts give six a minute, not five. Fit: the 5.5 s default decision | published 2026-12-02 → /tr/koherent-nefes (judge 86) |
+| uyumlu nefes | tr | technique | definition | low (est., not measured) | The app's name; on the web only as Medicana's gloss. Covered by the koherent nefes page | idea |
+| rezonans nefesi | tr | explainer | definition | low (est., not measured) | Medicana's heading; a second page only as a personal-rate explainer, like /de/resonanzatmung | idea |
+| dakikada 6 nefes | tr | explainer | definition | low-med (est., not measured) | Milliyet gallery with medical claims; weak fit for the site's claim rules | idea |
+| tutarlı nefes | tr | technique | definition | low (est., not measured) | Seen only in one YouTube title; folds into koherent nefes | idea |

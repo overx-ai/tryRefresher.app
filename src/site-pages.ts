@@ -19,12 +19,12 @@ export const DEFAULT_LOCALE: Locale = 'en';
 export const LOCALE_KEYS = Object.keys(LOCALES) as Locale[];
 export const NON_DEFAULT_LOCALES = LOCALE_KEYS.filter((l) => l !== DEFAULT_LOCALE);
 // Locales with technique pages; technique-strings.ts carries UI strings for these only.
-export type ArticleLocale = 'en' | 'de' | 'es' | 'fr' | 'pt' | 'ru';
+export type ArticleLocale = 'en' | 'de' | 'es' | 'fr' | 'pt' | 'ru' | 'it' | 'tr' | 'nl';
 
 export interface SitePage { slug: string; lastmod: string; locale?: Locale }
 
 // Homes whose copy changed after the shared launch date (a first article joined their reading list).
-const HOME_LASTMOD: Partial<Record<Locale, string>> = { fr: '2026-12-02', pt: '2026-12-02', ru: '2026-12-02' };
+const HOME_LASTMOD: Partial<Record<Locale, string>> = { fr: '2026-12-02', pt: '2026-12-02', ru: '2026-12-02', it: '2026-12-02', tr: '2026-12-02', nl: '2026-12-02' };
 
 export const SITE_PAGES = [
   { slug: '',                       lastmod: '2026-12-02' },
@@ -54,6 +54,9 @@ export const SITE_PAGES = [
   { slug: 'coherence-cardiaque-exercice', lastmod: '2026-12-02', locale: 'fr' },
   { slug: 'coerencia-cardiaca',     lastmod: '2026-12-02', locale: 'pt' },
   { slug: 'kogerentnoe-dyhanie',    lastmod: '2026-12-02', locale: 'ru' },
+  { slug: 'coerenza-cardiaca-esercizi', lastmod: '2026-12-02', locale: 'it' },
+  { slug: 'koherent-nefes',         lastmod: '2026-12-02', locale: 'tr' },
+  { slug: 'hartcoherentie-ademhaling', lastmod: '2026-12-02', locale: 'nl' },
 ] as const satisfies readonly SitePage[];
 
 export type Slug = (typeof SITE_PAGES)[number]['slug'];
@@ -83,6 +86,9 @@ export const TOPIC_PEERS: Partial<Record<Locale, { slug: Slug; title: string }>>
     fr: { slug: 'coherence-cardiaque-exercice', title: 'Exercice de cohérence cardiaque' },
     pt: { slug: 'coerencia-cardiaca', title: 'Coerência cardíaca' },
     ru: { slug: 'kogerentnoe-dyhanie', title: 'Когерентное дыхание' },
+    it: { slug: 'coerenza-cardiaca-esercizi', title: 'Esercizi di coerenza cardiaca' },
+    tr: { slug: 'koherent-nefes', title: 'Koherent nefes nasıl yapılır' },
+    nl: { slug: 'hartcoherentie-ademhaling', title: 'Hartcoherentie-ademhaling' },
   },
   {
     en: { slug: 'box-breathing-app', title: 'Box breathing app' },
