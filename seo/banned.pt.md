@@ -33,3 +33,13 @@ Add one line per new pattern. Editors: remove or rewrite; never just soften.
 - Maiúscula em todas as palavras do título: só a primeira e nomes próprios
 - Gerúndio em cadeia de telemarketing ("vamos estar enviando") → "enviamos"
 - "pacer" como palavra em português: diga "marcador de ritmo" ou "o visual"
+
+## Encontrado ao escrever /pt/coerencia-cardiaca (2026-12-02)
+- Afirmações causais: "ativa o nervo vago", "reduz o cortisol", "equilibra o sistema nervoso", "sincroniza coração e mente", "acalma em minutos"
+- "a prática" como substantivo; "método/técnica mais estudado(a)" sem fonte
+- "A palavra-chave aqui é…"
+- Refrão repetido ("contar de cabeça", "27 rodadas / 4:57" quatro vezes, "É assim que" duas vezes na primeira tela): uma vez, depois reformule
+- Alternar "app" e "aplicativo" ao acaso: escolha um
+- Decalques: "O número de rodadas é seu" → "Quem escolhe … é você"; "colocam a frequência em torno de" → "estimam … em cerca de"
+- "Um controle só move" (lê-se "só move") → "Um único controle move"; "sem contar." sozinho (lê-se "sem falar de") → "sem contar de cabeça"
+- Objeto antes do verbo por tradução ("Uma VFC de antes … eu não mostro") → ordem direta
