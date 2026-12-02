@@ -62,13 +62,19 @@ const moreVideo = p.video?.more && VIDEOS[p.video.more];
 const accClass = t.access === 'Included' ? 'acc-in' : t.access === 'Premium' ? 'acc-pro' : 'acc-try';
 
 const WORDS_PER_MINUTE = 230;
-const proseWords = [
+const CJK_CHARS_PER_MINUTE = 500;
+const STEP_SEPARATOR: Partial<Record<ArticleLocale, string>> = { ja: '、', 'zh-hant': '，' };
+// Japanese and Chinese have no spaces between words, so they are timed by character.
+const CJK = /[぀-ヿ㐀-鿿豈-﫿]/g;
+const prose = [
   p.lede, p.answer,
   ...p.sections.flatMap((s) => [s.h2, ...s.paras, ...(s.aside ?? [])]),
   ...p.howTo.steps.flatMap((s) => [s.name, s.text]),
   ...p.faqs.flatMap((f) => [f.q, f.a]),
-].join(' ').split(/\s+/).length;
-const readingMinutes = Math.ceil(proseWords / WORDS_PER_MINUTE);
+].join(' ');
+const cjkChars = prose.match(CJK)?.length ?? 0;
+const proseWords = (cjkChars ? prose.replace(CJK, ' ').trim() : prose).split(/\s+/).length;
+const readingMinutes = Math.ceil(proseWords / WORDS_PER_MINUTE + cjkChars / CJK_CHARS_PER_MINUTE);
 const lastmod = registeredLastmod(p.slug, locale);
 const homePath = pathFor('', locale);
 // English pages sit under the /techniques hub; other locales have too few pages for a hub of their own.
@@ -84,7 +90,7 @@ const howToSchema = {
   description: p.howTo.description,
   totalTime: p.howTo.totalTime,
   tool: (p.howTo.tools ?? ui.defaultTools).map((name) => ({ '@type': 'HowToTool', name })),
-  step: p.howTo.steps.map((s) => ({ '@type': 'HowToStep', name: s.seconds ? `${s.name}, ${s.seconds.toLocaleString(lang)} ${ui.seconds}` : s.name, text: s.text })),
+  step: p.howTo.steps.map((s) => ({ '@type': 'HowToStep', name: s.seconds ? `${s.name}${STEP_SEPARATOR[locale] ?? ', '}${s.seconds.toLocaleString(lang)} ${ui.seconds}` : s.name, text: s.text })),
 };
 ---
 

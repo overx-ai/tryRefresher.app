@@ -19,12 +19,12 @@ export const DEFAULT_LOCALE: Locale = 'en';
 export const LOCALE_KEYS = Object.keys(LOCALES) as Locale[];
 export const NON_DEFAULT_LOCALES = LOCALE_KEYS.filter((l) => l !== DEFAULT_LOCALE);
 // Locales with technique pages; technique-strings.ts carries UI strings for these only.
-export type ArticleLocale = 'en' | 'de' | 'es' | 'fr' | 'pt' | 'ru' | 'it' | 'tr' | 'nl';
+export type ArticleLocale = 'en' | 'de' | 'es' | 'fr' | 'pt' | 'ru' | 'it' | 'tr' | 'nl' | 'zh-hant' | 'ja' | 'hi';
 
 export interface SitePage { slug: string; lastmod: string; locale?: Locale }
 
 // Homes whose copy changed after the shared launch date (a first article joined their reading list).
-const HOME_LASTMOD: Partial<Record<Locale, string>> = { fr: '2026-12-02', pt: '2026-12-02', ru: '2026-12-02', it: '2026-12-02', tr: '2026-12-02', nl: '2026-12-02' };
+const HOME_LASTMOD: Partial<Record<Locale, string>> = { fr: '2026-12-02', pt: '2026-12-02', ru: '2026-12-02', it: '2026-12-02', tr: '2026-12-02', nl: '2026-12-02', 'zh-hant': '2026-12-02', ja: '2026-12-02', hi: '2026-12-02' };
 
 export const SITE_PAGES = [
   { slug: '',                       lastmod: '2026-12-02' },
@@ -57,6 +57,9 @@ export const SITE_PAGES = [
   { slug: 'coerenza-cardiaca-esercizi', lastmod: '2026-12-02', locale: 'it' },
   { slug: 'koherent-nefes',         lastmod: '2026-12-02', locale: 'tr' },
   { slug: 'hartcoherentie-ademhaling', lastmod: '2026-12-02', locale: 'nl' },
+  { slug: 'xiezhenshi-huxi',        lastmod: '2026-12-02', locale: 'zh-hant' },
+  { slug: 'coherence-kokyuho',      lastmod: '2026-12-02', locale: 'ja' },
+  { slug: 'coherent-breathing-kaise-kare', lastmod: '2026-12-02', locale: 'hi' },
 ] as const satisfies readonly SitePage[];
 
 export type Slug = (typeof SITE_PAGES)[number]['slug'];
@@ -89,6 +92,9 @@ export const TOPIC_PEERS: Partial<Record<Locale, { slug: Slug; title: string }>>
     it: { slug: 'coerenza-cardiaca-esercizi', title: 'Esercizi di coerenza cardiaca' },
     tr: { slug: 'koherent-nefes', title: 'Koherent nefes nasıl yapılır' },
     nl: { slug: 'hartcoherentie-ademhaling', title: 'Hartcoherentie-ademhaling' },
+    'zh-hant': { slug: 'xiezhenshi-huxi', title: '諧振式呼吸' },
+    ja: { slug: 'coherence-kokyuho', title: 'コヒーレンス呼吸法のやり方' },
+    hi: { slug: 'coherent-breathing-kaise-kare', title: 'Coherent breathing कैसे करें' },
   },
   {
     en: { slug: 'box-breathing-app', title: 'Box breathing app' },

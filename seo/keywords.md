@@ -251,3 +251,56 @@ native supply; nobody explains 5,5.
 | rezonans nefesi | tr | explainer | definition | low (est., not measured) | Medicana's heading; a second page only as a personal-rate explainer, like /de/resonanzatmung | idea |
 | dakikada 6 nefes | tr | explainer | definition | low-med (est., not measured) | Milliyet gallery with medical claims; weak fit for the site's claim rules | idea |
 | tutarlı nefes | tr | technique | definition | low (est., not measured) | Seen only in one YouTube title; folds into koherent nefes | idea |
+
+## ja research (2026-12-02, `/seo write --lang ja`)
+
+Native seed terms, searched in Japanese on google.co.jp (`hl=ja`, `gl=jp`): コヒーレント呼吸 (the app's name), which Google
+merges with the more common コヒーレンス呼吸; autocomplete for both forms. Volumes were **not measured**. No People Also Ask box.
+
+What the Japanese SERP looks like: c2.care, a Yokohama clinic page, nikkei.com (a translated National Geographic piece),
+brizzy.app, PDFs (mental-plus.jp, kgbenefit.jp), gassho.info, hitsuji-nemuru.com, ixcoach. Mostly framed as 自律神経を整える,
+which the site cannot say; 5 s / 5 s or 6 s / 6 s; nobody explains 5.5.
+
+| keyword | Locale | cluster | intent | volume (estimated) | competition note | status |
+|---|---|---|---|---|---|---|
+| コヒーレンス呼吸法 やり方 | ja | technique | how-to | low-med (est., not measured) | Explainers, clinic pages and PDFs framed as 自律神経; none explains 5.5. Fit: the 5.5 s default decision | published 2026-12-02 → /ja/coherence-kokyuho (judge 89) |
+| コヒーレント呼吸 / コヒーレント呼吸とは | ja | technique | definition | low (est., not measured) | Google merges it with コヒーレンス; the app's own name; covered by the same page | idea |
+| コヒーレンス呼吸法 効果 | ja | explainer | informational (efficacy) | low-med (est., not measured) | Outcome-led SERP; risky under the causal-HRV and medical bans | idea |
+| HRV呼吸法 アプリ | ja | technique | product-page | low (est., not measured) | Autocomplete; the アプリ variant belongs to the /ja home | idea |
+| 共鳴呼吸法 | ja | explainer | definition | low (est., not measured) | Academic and biofeedback pages; a possible personal-rate explainer | idea |
+
+## zh-Hant research (2026-12-02, `/seo write --lang zh-Hant`)
+
+Native seed terms, searched in Traditional Chinese on google.com.tw (`hl=zh-TW`, `gl=tw`): 共振呼吸 (the app's name), 諧振式呼吸.
+Autocomplete gives 諧振式呼吸 four refinements (好處, app, 法, 楊定一) and 共振呼吸 only spelling variants. Volumes were **not
+measured**. No People Also Ask box.
+
+What the Taiwanese SERP looks like: 康健雜誌 (楊定一's column and videos), tabn.org (台灣生理與神經回饋學會), A Day Magazine,
+mtmptech, blogs with causal claims, Threads and Facebook posts, Google Play listings. Two names for one technique; nobody
+explains why 5.5 as a default.
+
+| keyword | Locale | cluster | intent | volume (estimated) | competition note | status |
+|---|---|---|---|---|---|---|
+| 諧振式呼吸 | zh-Hant | technique | how-to / definition | med (est., not measured) | 康健 column and practice videos; no page explains 5.5 vs 6. Fit: the 5.5 s default decision | published 2026-12-02 → /zh-hant/xiezhenshi-huxi (judge 88) |
+| 共振呼吸 | zh-Hant | technique | definition / product | low (est., not measured) | The app's name, already in the /zh-hant home title; do not target with an article | idea |
+| 諧振式呼吸app | zh-Hant | technique | product-page | low (est., not measured) | Related search; belongs to the /zh-hant home | idea |
+| 諧振式呼吸好處 | zh-Hant | explainer | definition | low-med (est., not measured) | Causal-claim SERP (自律神經); risky for the site's claim rules | idea |
+| 共振頻率呼吸法 | zh-Hant | explainer | definition | low (est., not measured) | tabn.org biofeedback articles; a possible personal-rate explainer | idea |
+
+## hi research (2026-12-02, `/seo write --lang hi`)
+
+Native seed terms, searched in Hindi and Hinglish on google.co.in (`hl=hi`, `gl=in`): coherent breathing कैसे करें,
+कोहेरेंट ब्रीदिंग (the app's name), सुसंगत श्वास. Devanagari input autocompletes to Latin-script suggestions only; the one
+Hindi-explicit suggestion is "coherent breathing meaning in hindi". Volumes were **not measured**. No People Also Ask box.
+
+What the Indian SERP looks like: every result is an English page machine-translated by Google (verywellmind,
+choosingtherapy, heartmath, breathball, welltory and others) plus one Hindi YouTube video. Native Hindi supply is near zero;
+one Hindi list page (physiotherapyhindi.in) covers the technique as a subsection.
+
+| keyword | Locale | cluster | intent | volume (estimated) | competition note | status |
+|---|---|---|---|---|---|---|
+| coherent breathing कैसे करें | hi | technique | how-to | low (est., not measured) | Machine-translated English pages and one Hindi video; nobody explains 5.5. Fit: the 5.5 s default decision | published 2026-12-02 → /hi/coherent-breathing-kaise-kare (judge 86) |
+| coherent breathing meaning in hindi | hi | explainer | definition | low-med (est., not measured) | The only Hindi-explicit suggestion; covered by the first H2 and FAQ 2 of the same page | idea |
+| box breathing kaise kare | hi | technique | how-to | med (est., not measured) | Top suggestion for "box breathing kaise"; also "box breathing in hindi", "बॉक्स ब्रीदिंग क्या है". Strongest next hi page | idea |
+| 4 7 8 breathing in hindi | hi | technique | how-to / definition | low-med (est., not measured) | "benefits in hindi" tail carries causal-claim risk | idea |
+| coherent breathing 5 seconds | hi | technique | how-to | low (est., not measured) | Same intent as the live page; no second URL | idea |

@@ -91,6 +91,9 @@ the en/de/es coherent pages, the en home and its own language home). Self-canoni
 | `/it/coerenza-cardiaca-esercizi` | coerenza cardiaca esercizi | live 2026-12-02 (judge 83) |
 | `/nl/hartcoherentie-ademhaling` | hartcoherentie ademhaling | live 2026-12-02 (judge 85) |
 | `/tr/koherent-nefes` | koherent nefes | live 2026-12-02 (judge 86) |
+| `/ja/coherence-kokyuho` | コヒーレンス呼吸法 やり方 | live 2026-12-02 (judge 89) |
+| `/zh-hant/xiezhenshi-huxi` | 諧振式呼吸 | live 2026-12-02 (judge 88) |
+| `/hi/coherent-breathing-kaise-kare` | coherent breathing कैसे करें | live 2026-12-02 (judge 86) |
 
 ## Language homes (2026-11-29)
 One home per app language: /de /es /fr /it /nl /pt /ru /tr /hi /ja /zh-hant, true twins of `/`
