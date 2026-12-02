@@ -28,3 +28,9 @@ Add one line per new pattern. Editors: remove or rewrite; never just soften.
 - English word order: "Refresher, iPhone के लिए..." with the subject set off by a comma
 - "." at a sentence end instead of ।
 - "X नहीं, बल्कि Y" as a rhythm device
+
+## /hi/coherent-breathing-kaise-kare लिखते समय मिले (2026-12-02)
+- स्रोत का नाम ऐसी साइट या ब्रांड से देना जिसमें बैन शब्द हो (physiotherapyhindi / फिज़ियोथेरेपी में "थेरेपी"): लेखक का नाम लिखें
+- "सुसंगत श्वास": coherent breathing का Google Translate रूप; Google India autocomplete में कभी नहीं आता, तकनीक का हिंदी नाम न बनाएं
+- किसी हिंदी अख़बार के आम धीमी-सांस वाले लेख को इस तकनीक का स्रोत बताना: लिखें कि वह लेख किस बारे में है
+- हिंदी स्रोतों की "HRV बेहतर" जैसी causal लाइनें: सिर्फ़ गति (pace) लें, फ़ायदों की सूची छोड़ दें
