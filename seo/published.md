@@ -23,6 +23,9 @@
 | https://tryrefresher.app/5-minute-box-breathing | 5 minute box breathing | 2026-11-18 | hold (2026-11-25: indexed; video not indexed, "not on a watch page"; title now says video) |
 | https://tryrefresher.app/4-7-8-breathing-for-sleep | 4-7-8 breathing for sleep | 2026-11-18 | hold (2026-11-25: page and video indexed) |
 | https://tryrefresher.app/4-2-6-2-breathing | 4-2-6-2 breathing | 2026-11-18 | hold (2026-11-25: page and video indexed) |
+| https://tryrefresher.app/fr/coherence-cardiaque-exercice | cohérence cardiaque exercice (fr) | 2026-12-02 | new (judge 87) |
+| https://tryrefresher.app/pt/coerencia-cardiaca | coerência cardíaca como fazer (pt) | 2026-12-02 | new (judge 82) |
+| https://tryrefresher.app/ru/kogerentnoe-dyhanie | когерентное дыхание (ru) | 2026-12-02 | new (judge 84) |
 | https://tryrefresher.app/de | Atemübungs-App: Box, 4-7-8 und 5,5 Atemzüge pro Minute (de, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 91) |
 | https://tryrefresher.app/es | App de respiración exacta al segundo: cuadrada, 4-7-8 (es, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 91) |
 | https://tryrefresher.app/fr | Appli de cohérence cardiaque, 5,5 respirations par minute (fr, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 94) |

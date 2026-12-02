@@ -38,7 +38,7 @@ truth for copy, colours and claims.
   `src/site-pages.ts`). They render `src/views/Home.astro`; copy is `src/i18n/home.ts` (en) and
   `src/i18n/home/{locale}.ts`, each written natively from that market's searches and the app's own
   terms (`Localizable.xcstrings`), never translated. Header, footer and badge strings are
-  `src/i18n/chrome.ts`. Articles (`de`, `es` today, `ArticleLocale`) are written from their own
+  `src/i18n/chrome.ts`. Articles (the locales in `ArticleLocale`) are written from their own
   keyword research, live at `/{locale}/{slug}`, are self-canonical with **no hreflang**, and use
   `src/layouts/technique-strings.ts`. English technique pages sit under the `/techniques` hub
   (breadcrumb Home > Techniques > page). Legal, support and press stay English-only. Do not add

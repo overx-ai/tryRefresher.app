@@ -80,6 +80,15 @@ Native Spanish technique pages at `/es/{slug}`, self-canonical, no hreflang.
 
 - Inbound links: see the de pilot note; the same `TOPIC_PEERS` fix applies (1 → 3 inbound each).
 
+## Phase 2 articles (2026-12-02)
+One native article per new language, all on the coherent topic, each in the coherent `TOPIC_PEERS` group (linked from
+the en/de/es coherent pages, the en home and its own language home). Self-canonical, no hreflang.
+| slug | target | status |
+|---|---|---|
+| `/fr/coherence-cardiaque-exercice` | cohérence cardiaque exercice | live 2026-12-02 (judge 87) |
+| `/pt/coerencia-cardiaca` | coerência cardíaca como fazer | live 2026-12-02 (judge 82) |
+| `/ru/kogerentnoe-dyhanie` | когерентное дыхание | live 2026-12-02 (judge 84) |
+
 ## Language homes (2026-11-29)
 One home per app language: /de /es /fr /it /nl /pt /ru /tr /hi /ja /zh-hant, true twins of `/`
 in one hreflang group with x-default (the ffly pattern: its language homes bring most of its clicks).

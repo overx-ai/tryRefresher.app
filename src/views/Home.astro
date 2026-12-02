@@ -62,7 +62,7 @@ const sessions = [
 ];
 
 // The home page passes the most authority, so it links every page that has few other inbound links:
-// on en the weakly linked English pages and the de/es articles, elsewhere that locale's own articles.
+// on en the weakly linked English pages and the non-English articles, elsewhere that locale's own articles.
 const reading = isEn
   ? [
       { href: registeredPath('apple-watch-breathing-heart-rate', DEFAULT_LOCALE), name: 'Apple Watch breathing heart rate', lang: undefined },

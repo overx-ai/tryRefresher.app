@@ -19,13 +19,16 @@ export const DEFAULT_LOCALE: Locale = 'en';
 export const LOCALE_KEYS = Object.keys(LOCALES) as Locale[];
 export const NON_DEFAULT_LOCALES = LOCALE_KEYS.filter((l) => l !== DEFAULT_LOCALE);
 // Locales with technique pages; technique-strings.ts carries UI strings for these only.
-export type ArticleLocale = 'en' | 'de' | 'es';
+export type ArticleLocale = 'en' | 'de' | 'es' | 'fr' | 'pt' | 'ru';
 
 export interface SitePage { slug: string; lastmod: string; locale?: Locale }
 
+// Homes whose copy changed after the shared launch date (a first article joined their reading list).
+const HOME_LASTMOD: Partial<Record<Locale, string>> = { fr: '2026-12-02', pt: '2026-12-02', ru: '2026-12-02' };
+
 export const SITE_PAGES = [
-  { slug: '',                       lastmod: '2026-11-29' },
-  ...NON_DEFAULT_LOCALES.map((locale) => ({ slug: '' as const, lastmod: '2026-11-29', locale })),
+  { slug: '',                       lastmod: '2026-12-02' },
+  ...NON_DEFAULT_LOCALES.map((locale) => ({ slug: '' as const, lastmod: HOME_LASTMOD[locale] ?? '2026-11-29', locale })),
   { slug: 'techniques',             lastmod: '2026-11-29' },
   { slug: 'support',                lastmod: '2026-09-02' },
   { slug: 'privacy',                lastmod: '2026-09-03' },
@@ -33,7 +36,7 @@ export const SITE_PAGES = [
   { slug: 'press',                  lastmod: '2026-10-19' },
   { slug: 'community',              lastmod: '2026-10-19' },
   { slug: 'box-breathing-app',      lastmod: '2026-11-18' },
-  { slug: 'coherent-breathing-app', lastmod: '2026-11-24' },
+  { slug: 'coherent-breathing-app', lastmod: '2026-12-02' },
   { slug: 'hrv-breathing-app',      lastmod: '2026-11-16' },
   { slug: '4-7-8-breathing-app',    lastmod: '2026-11-18' },
   { slug: 'ice-and-fire-power-breathing-app',  lastmod: '2026-11-24' },
@@ -43,11 +46,14 @@ export const SITE_PAGES = [
   { slug: '5-minute-box-breathing', lastmod: '2026-11-25' },
   { slug: '4-7-8-breathing-for-sleep', lastmod: '2026-11-18' },
   { slug: '4-2-6-2-breathing', lastmod: '2026-11-18' },
-  { slug: 'kohaerentes-atmen',      lastmod: '2026-11-23', locale: 'de' },
+  { slug: 'kohaerentes-atmen',      lastmod: '2026-12-02', locale: 'de' },
   { slug: 'box-atmung-app',         lastmod: '2026-11-23', locale: 'de' },
   { slug: 'resonanzatmung',         lastmod: '2026-11-23', locale: 'de' },
-  { slug: 'respiracion-coherente',  lastmod: '2026-11-02', locale: 'es' },
+  { slug: 'respiracion-coherente',  lastmod: '2026-12-02', locale: 'es' },
   { slug: 'respiracion-cuadrada',   lastmod: '2026-11-02', locale: 'es' },
+  { slug: 'coherence-cardiaque-exercice', lastmod: '2026-12-02', locale: 'fr' },
+  { slug: 'coerencia-cardiaca',     lastmod: '2026-12-02', locale: 'pt' },
+  { slug: 'kogerentnoe-dyhanie',    lastmod: '2026-12-02', locale: 'ru' },
 ] as const satisfies readonly SitePage[];
 
 export type Slug = (typeof SITE_PAGES)[number]['slug'];
@@ -68,12 +74,15 @@ export const homeAlternates = (site: string) => [
 
 // One topic, written natively per locale. Each page links to the others as related
 // reading in another language. They are separate self-canonical articles, so this is
-// never an hreflang group; it exists to give de/es pages inbound links from en.
+// never an hreflang group; it exists to give the non-English pages inbound links from en.
 export const TOPIC_PEERS: Partial<Record<Locale, { slug: Slug; title: string }>>[] = [
   {
     en: { slug: 'coherent-breathing-app', title: 'Coherent breathing app' },
     de: { slug: 'kohaerentes-atmen', title: 'Kohärentes Atmen' },
     es: { slug: 'respiracion-coherente', title: 'Respiración coherente' },
+    fr: { slug: 'coherence-cardiaque-exercice', title: 'Exercice de cohérence cardiaque' },
+    pt: { slug: 'coerencia-cardiaca', title: 'Coerência cardíaca' },
+    ru: { slug: 'kogerentnoe-dyhanie', title: 'Когерентное дыхание' },
   },
   {
     en: { slug: 'box-breathing-app', title: 'Box breathing app' },

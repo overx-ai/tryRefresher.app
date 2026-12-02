@@ -143,3 +143,59 @@ Sources (es):
 - https://livity-app.com/es/blog/how-to-track-stress-on-apple-watch
 - https://apps.apple.com/MX/app/id890471578
 - https://getfitcraft.com/es/guides/wim-hof-breathing-method
+
+## fr research (2026-12-02, `/seo write --lang fr`)
+
+Native seed terms, searched in French on google.fr (`hl=fr`, `gl=fr`, the owner's browser): cohérence cardiaque,
+respiration cohérente, exercice de respiration 5 minutes. French searchers say "cohérence cardiaque", almost never
+"respiration cohérente". Volumes were **not measured** (no keyword tool); the tier is read from SERP shape. No French
+People Also Ask box was captured.
+
+What the French SERP looks like: health institutions (chu-lyon.fr, santementale-info-service.fr, ulaval.ca), physio
+and coaching blogs (fullphysio.com, campus.coach), 5-minute timer videos. Every page opened teaches 6 breaths per
+minute (5 s / 5 s, "méthode 365"); none mentions 5,5 s, and none is an app page.
+
+| keyword | Locale | cluster | intent | volume (estimated) | competition note | status |
+|---|---|---|---|---|---|---|
+| cohérence cardiaque exercice | fr | technique | how-to | med (est., not measured) | Institution sheets and timer videos, all at 5 s / 5 s. Gap: why an app starts at 5,5 s and how to set the exact 365. Fit: the 5.5 s default decision | published 2026-12-02 → /fr/coherence-cardiaque-exercice (judge 87) |
+| cohérence cardiaque 5 minutes | fr | technique | how-to / video | med (est., not measured) | Related search; YouTube timers dominate. Covered inside the exercise page, a video page would be the real answer | idea |
+| cohérence cardiaque 365 | fr | technique | definition | low-med (est., not measured) | Related search; O'Hare's method. Must not cannibalise the exercise page | idea |
+| cohérence cardiaque danger | fr | explainer | definition | low (est., not measured) | Related search. Medical frame; answered as one FAQ on the exercise page, not a page of its own | idea |
+| cohérence cardiaque exercice gratuit | fr | technique | tool | low (est., not measured) | Related search; app intent, belongs to the /fr home | idea |
+
+## pt research (2026-12-02, `/seo write --lang pt`)
+
+Native seed terms, searched in Brazilian Portuguese (`hl=pt-BR`, `gl=br`): coerência cardíaca, respiração coerente,
+respiração ressonante, respiração 365. Google BR autocomplete returns no long tail for "respiração coerente" or
+"respiração ressonante"; the demand sits under "coerência cardíaca" (como fazer, exercícios, o que é, app). Volumes were
+**not measured**. The SERP pool came from a US-based search tool, so rank order is not verified; no PAA box was captured.
+
+What the Brazilian SERP looks like: Tua Saúde on top, a Withings blog in European Portuguese, a UNESP dissertation,
+Spanish and French pages leaking in, App Store listings, Catraca Livre and Correio Braziliense. Native step-by-step
+content is thin; no page explains 5 s against 5,5 s.
+
+| keyword | Locale | cluster | intent | volume (estimated) | competition note | status |
+|---|---|---|---|---|---|---|
+| coerência cardíaca como fazer | pt | technique | how-to | med (est., not measured) | Tua Saúde and Correio Braziliense teach 5 s / 5 s and the 365. Gap: where 5 and 5,5 come from, with a pacer. Fit: the 5.5 s default decision | published 2026-12-02 → /pt/coerencia-cardiaca (judge 82) |
+| coerência cardíaca exercícios | pt | technique | how-to / list | med (est., not measured) | Autocomplete. Same intent as "como fazer": refresh the live page, no second page | idea |
+| respiração coerente | pt | technique | definition | low (est., not measured) | Auto-translated verywellmind and PMC, breathball.com, Spotify. No autocomplete tail; used as the app's technique name on the page | idea |
+| respiração 365 | pt | technique | definition | low (est., not measured) | Autocomplete. Covered as one section and one FAQ | idea |
+| app coerência cardíaca | pt | technique | product-page | low (est., not measured) | Autocomplete; store listings (Coherence, Inner Balance). Belongs to the /pt home | idea |
+
+## ru research (2026-12-02, `/seo write --lang ru`)
+
+Native seed terms, searched in Russian on google.ru (`hl=ru`, the owner's browser): когерентное дыхание, резонансное
+дыхание, дыхание по квадрату, дыхание 4-7-8. Volumes were **not measured**; the tier is read from SERP shape. No Russian
+People Also Ask box was captured.
+
+What the Russian SERP looks like: «Комсомольская правда» (kp.ru health section), Welltory's help centre, Men Today, b17.ru
+psychologist blogs and online breathing timers. The pages give 5 s or 6 s per phase; none explains 5,5 s, and none pairs
+the technique with an app's pacer.
+
+| keyword | Locale | cluster | intent | volume (estimated) | competition note | status |
+|---|---|---|---|---|---|---|
+| когерентное дыхание | ru | technique | how-to / definition | med (est., not measured) | kp.ru, Welltory, Men Today, b17, online trainers; 5 s or 6 s per phase. Gap: where 5, 6 and 5,5 come from, with a pacer. Fit: the 5.5 s default decision | published 2026-12-02 → /ru/kogerentnoe-dyhanie (judge 84) |
+| резонансное дыхание | ru | explainer | definition | low-med (est., not measured) | Near-synonym in popular texts. Must not cannibalise `когерентное дыхание`: a second page only as the personal-rate explainer, like /de/resonanzatmung | idea |
+| когерентное дыхание таймер онлайн | ru | technique | tool | low (est., not measured) | Online trainers; weak fit for an app page | idea |
+| дыхание по квадрату | ru | technique | how-to | med (est., not measured) | lifehacker.ru, t-j.ru and similar. Fit: "Box. I fixed box at 4-4-4-4" | idea |
+| дыхание 4-7-8 | ru | technique | how-to | med (est., not measured) | Sleep framing dominates. Fit: "4-7-8. the ratio is the method" | idea |
