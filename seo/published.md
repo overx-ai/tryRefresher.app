@@ -45,6 +45,7 @@
 | https://tryrefresher.app/zh-hant | 精準到秒的呼吸 App，共振呼吸每分鐘 5.5 次 (zh-hant, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 90) |
 | https://tryrefresher.app/techniques | breathing techniques (hub) | 2026-11-29 | — (new; middle breadcrumb level of every en technique page) |
 | https://tryrefresher.app/apple-watch-breathing-heart-rate | apple watch breathing heart rate | 2026-11-16 | hold (2026-11-25: discovered, never crawled; home link added) |
+| https://tryrefresher.app/box-breathing-vs-4-7-8 | box breathing vs 4-7-8 | 2026-12-07 | new (weekly run, judge 83; inbound from /box-breathing-app, /4-7-8-breathing-app, /5-minute-box-breathing, /paced-breathing) |
 
 Verdicts of 2026-11-25 were read in the Search Console browser UI (the API returns 403 from the
 owner's network): 28 days to 2026-11-23, 2 clicks, 103 impressions. The 2026-11-02 verdicts are in
