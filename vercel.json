@@ -55,6 +55,11 @@
       "permanent": false
     },
     {
+      "source": "/:ct(b|n|m)",
+      "destination": "https://apps.apple.com/app/id6759679041?pt=128544487&ct=:ct&mt=8",
+      "permanent": false
+    },
+    {
       "source": "/go/:ct([A-Za-z0-9-]{1,40})",
       "destination": "https://apps.apple.com/app/id6759679041?pt=128544487&ct=:ct&mt=8",
       "permanent": false
