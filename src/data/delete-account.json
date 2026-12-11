@@ -1,0 +1,24 @@
+{
+  "pageTitle": "Delete your Refresher data",
+  "lastUpdated": "Last Updated: December 11, 2026",
+  "disclaimerTitle": "The short version",
+  "disclaimerText": "In the app, open <strong>Settings → Privacy &amp; Data → Delete my data</strong> and confirm. No longer have the app? Email <a href=\"mailto:support@overx.ai?subject=Delete%20my%20Refresher%20data\">support@overx.ai</a>.",
+  "sections": [
+    {
+      "title": "In the app",
+      "content": "<p>This works on iPhone, iPad and Android, and it is the fastest way.</p><ol><li>Open Refresher and go to <strong>Settings</strong>.</li><li>Under <strong>Privacy &amp; Data</strong>, tap <strong>Delete my data</strong>.</li><li>Choose whether to erase the session history on this device as well.</li><li>Confirm.</li></ol><p>The request is sent at once. If you are offline, the app keeps it and sends it when you reconnect.</p>"
+    },
+    {
+      "title": "Without the app",
+      "content": "<p>Email <a href=\"mailto:support@overx.ai?subject=Delete%20my%20Refresher%20data\">support@overx.ai</a> with the subject “Delete my Refresher data”. Refresher has no sign-in, so tell us at least one of these so we can find your records:</p><ul><li>the email address you gave us in the app, if any. Please write from that address.</li><li>your public nickname, for example “Fox-47”. It is shown in Settings, on the leaderboard and in the Community.</li></ul><p>We delete the records within 30 days and reply when it is done.</p>"
+    },
+    {
+      "title": "What is deleted",
+      "content": "<ul><li>Your email address and the name stored with it</li><li>Your public nickname and country</li><li>Your leaderboard entries</li><li>Your Community profile, follows and shared sessions</li><li>Your referral records, earned items, roadmap ideas and votes</li></ul><p>The app then switches to a new random ID, so earlier anonymous usage events can no longer be connected to you.</p>"
+    },
+    {
+      "title": "What is kept",
+      "content": "<ul><li><strong>Anonymous usage events:</strong> kept without any link to you.</li><li><strong>Messages you sent us:</strong> feedback is kept so we can follow up. Ask by email and we delete it too.</li><li><strong>Purchase records:</strong> Apple or Google, and RevenueCat, keep the records that refunds and tax law require.</li><li><strong>Data on your own device and in your own backup:</strong> it belongs to you. Erase it in the app, by uninstalling, or in your iCloud or Google account settings.</li></ul><p>Deleting your data does not cancel a subscription. Cancel it in the App Store or Google Play.</p>"
+    }
+  ]
+}
