@@ -27,5 +27,5 @@ export const TECHNIQUES = [
   { key: 'sigh',     name: 'Physiological sigh', pattern: '1.8 · 1.0 sip · 6.0',  access: '1 free try',  ratio: [['inhale',2],['inhale-soft',1],['exhale',7]],        when: 'One breath, right now' },
   { key: 'nostril',  name: 'Alternate nostril',  pattern: '4 · 4 · 4, both sides', access: '1 free try', ratio: [['inhale',4],['hold',2],['exhale',4],['hold',2]],   when: 'A longer, deliberate sit' },
   { key: 'extended', name: 'Extended exhale',    pattern: '4 in · 8 out',         access: '1 free try',  ratio: [['inhale',4],['exhale',8]],                          when: 'The exhale is the whole point' },
-  { key: 'builder',  name: 'Builder',            pattern: 'Your pattern',         access: 'Premium',     ratio: [['inhale',3],['hold',5],['exhale',6],['pause',2]],   when: 'You already know the numbers' },
+  { key: 'builder',  page: '/custom-breathing-pattern-app', name: 'Builder',            pattern: 'Your pattern',         access: 'Premium',     ratio: [['inhale',3],['hold',5],['exhale',6],['pause',2]],   when: 'You already know the numbers' },
 ] as const;

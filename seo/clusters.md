@@ -15,6 +15,7 @@ Supporting pages (all judged ≥80 before publish):
 | `/box-breathing-app` | box breathing app | live 2026-09-02 |
 | `/4-7-8-breathing-app` | 4-7-8 breathing app | live 2026-09-02 |
 | `/ice-and-fire-power-breathing-app` (was /wim-hof-breathing-app) | power breathing app | live 2026-09-23 (judge: 76 → 86) |
+| `/custom-breathing-pattern-app` | custom breathing pattern app (Builder) | live 2026-12-14 (weekly run, judge 88; inbound from /4-2-6-2-breathing, /box-breathing-app, /4-7-8-breathing-app, /coherent-breathing-app, /techniques) |
 
 ## Cluster: technique explainers
 Informational intent, feeds the pillar. Rendered through `TechniqueLayout` with the `article`
