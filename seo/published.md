@@ -2,51 +2,51 @@
 
 | URL | Target keyword | Published | Last GSC verdict |
 |---|---|---|---|
-| https://tryrefresher.app/ | breathing pacer app | 2026-09-02 | hold (2026-11-25: 10 imp, 0 clicks, pos 3.0) |
-| https://tryrefresher.app/support | brand + support | 2026-09-02 | hold (2026-11-25: not in the top 10 pages; listed as discovered, not inspected) |
-| https://tryrefresher.app/privacy | brand + privacy | 2026-09-02 | hold (2026-11-25: 3 imp, pos 2.3) |
-| https://tryrefresher.app/terms | brand + terms | 2026-09-02 | hold (2026-11-25: 3 imp, pos 3.3) |
-| https://tryrefresher.app/press | brand + press kit | 2026-09-02 | hold (2026-11-25: 3 imp, pos 4.3) |
-| https://tryrefresher.app/community | brand + community | 2026-10-19 | hold (2026-11-25: unknown to Google; no search value) |
-| https://tryrefresher.app/box-breathing-app | box breathing app | 2026-09-02 | hold (2026-11-25: 4 imp, pos 6.5, too little data) |
-| https://tryrefresher.app/coherent-breathing-app | coherent breathing app | 2026-09-02 | learn (2026-11-25: 39 imp, 1 click, CTR 2.6%, pos 6.1, was 16.6; see clusters.md Notes) |
-| https://tryrefresher.app/hrv-breathing-app | hrv breathing app | 2026-09-02 | hold (2026-11-25: 15 imp, 0 clicks, pos 10.0, was 14.6; refreshed 2026-11-02, judge 86) |
-| https://tryrefresher.app/4-7-8-breathing-app | 4-7-8 breathing app | 2026-09-02 | hold (2026-11-02: 2 imp, pos 9.5, too little data) |
-| https://tryrefresher.app/ice-and-fire-power-breathing-app | power breathing app | 2026-09-23 | hold (2026-11-25: indexed; the old /wim-hof-breathing-app URL, now a 308 here, had 40 imp, 1 click, pos 23.1 and should fade after the trademark rename) |
-| https://tryrefresher.app/resonance-frequency-breathing | resonance frequency breathing | 2026-10-09 | hold (2026-11-25: 8 imp, pos 7.0, was 26.4; too little data to refresh) |
-| https://tryrefresher.app/de/kohaerentes-atmen | kohärentes Atmen (de) | 2026-10-26 | hold (2026-11-25: crawled 10-29, not indexed; home link added) |
-| https://tryrefresher.app/de/box-atmung-app | Box-Atmung App (de) | 2026-10-26 | hold (2026-11-25: crawled 10-29, not indexed; home link added) |
-| https://tryrefresher.app/es/respiracion-coherente | respiración coherente (es) | 2026-11-02 | hold (2026-11-25: indexed) |
-| https://tryrefresher.app/es/respiracion-cuadrada | respiración cuadrada / de caja (es) | 2026-11-02 | hold (2026-11-25: crawled 11-02, not indexed; home link added) |
-| https://tryrefresher.app/de/resonanzatmung | Resonanzatmung (de) | 2026-11-23 | hold (2026-11-25: crawled 11-24, not indexed; home link added) |
-| https://tryrefresher.app/paced-breathing | paced breathing | 2026-11-09 | hold (2026-11-25: indexed; video not indexed, "not on a watch page") |
-| https://tryrefresher.app/5-minute-box-breathing | 5 minute box breathing | 2026-11-18 | hold (2026-11-25: indexed; video not indexed, "not on a watch page"; title now says video) |
-| https://tryrefresher.app/4-7-8-breathing-for-sleep | 4-7-8 breathing for sleep | 2026-11-18 | hold (2026-11-25: page and video indexed) |
-| https://tryrefresher.app/4-2-6-2-breathing | 4-2-6-2 breathing | 2026-11-18 | hold (2026-11-25: page and video indexed) |
-| https://tryrefresher.app/fr/coherence-cardiaque-exercice | cohérence cardiaque exercice (fr) | 2026-12-02 | new (judge 87) |
-| https://tryrefresher.app/pt/coerencia-cardiaca | coerência cardíaca como fazer (pt) | 2026-12-02 | new (judge 82) |
-| https://tryrefresher.app/ru/kogerentnoe-dyhanie | когерентное дыхание (ru) | 2026-12-02 | new (judge 84) |
-| https://tryrefresher.app/it/coerenza-cardiaca-esercizi | coerenza cardiaca esercizi (it) | 2026-12-02 | new (judge 83) |
-| https://tryrefresher.app/nl/hartcoherentie-ademhaling | hartcoherentie ademhaling (nl) | 2026-12-02 | new (judge 85) |
-| https://tryrefresher.app/tr/koherent-nefes | koherent nefes (tr) | 2026-12-02 | new (judge 86) |
-| https://tryrefresher.app/ja/coherence-kokyuho | コヒーレンス呼吸法 やり方 (ja) | 2026-12-02 | new (judge 89) |
-| https://tryrefresher.app/zh-hant/xiezhenshi-huxi | 諧振式呼吸 (zh-Hant) | 2026-12-02 | new (judge 88) |
-| https://tryrefresher.app/hi/coherent-breathing-kaise-kare | coherent breathing कैसे करें (hi) | 2026-12-02 | new (judge 86) |
-| https://tryrefresher.app/de | Atemübungs-App: Box, 4-7-8 und 5,5 Atemzüge pro Minute (de, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 91) |
-| https://tryrefresher.app/es | App de respiración exacta al segundo: cuadrada, 4-7-8 (es, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 91) |
-| https://tryrefresher.app/fr | Appli de cohérence cardiaque, 5,5 respirations par minute (fr, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 94) |
-| https://tryrefresher.app/it | App di respirazione: quadrata, 4-7-8, 5,5 respiri al minuto (it, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 93) |
-| https://tryrefresher.app/nl | Ademhalingsapp: box, 4-7-8 en coherent op 5,5 per minuut (nl, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 88) |
-| https://tryrefresher.app/pt | Aplicativo de respiração: quadrada, 4-7-8 e 5,5 por minuto (pt, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 88) |
-| https://tryrefresher.app/ru | Приложение для дыхания: квадрат, 4-7-8, 5,5 вдоха в минуту (ru, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 87) |
-| https://tryrefresher.app/tr | Nefes egzersizi uygulaması: kutu, 4-7-8, dakikada 5,5 nefes (tr, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 90) |
-| https://tryrefresher.app/hi | सेकंड तक सटीक ब्रीदिंग ऐप, 5.5 सांस प्रति मिनट (hi, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 86) |
-| https://tryrefresher.app/ja | 秒単位で正確な呼吸法アプリ。コヒーレント呼吸は毎分5.5回 (ja, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 90) |
-| https://tryrefresher.app/zh-hant | 精準到秒的呼吸 App，共振呼吸每分鐘 5.5 次 (zh-hant, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 90) |
-| https://tryrefresher.app/techniques | breathing techniques (hub) | 2026-11-29 | — (new; middle breadcrumb level of every en technique page) |
-| https://tryrefresher.app/apple-watch-breathing-heart-rate | apple watch breathing heart rate | 2026-11-16 | hold (2026-11-25: discovered, never crawled; home link added) |
-| https://tryrefresher.app/box-breathing-vs-4-7-8 | box breathing vs 4-7-8 | 2026-12-07 | new (weekly run, judge 83; inbound from /box-breathing-app, /4-7-8-breathing-app, /5-minute-box-breathing, /paced-breathing) |
-| https://tryrefresher.app/custom-breathing-pattern-app | custom breathing pattern app | 2026-12-14 | new (weekly run; judge 88) |
+| https://tryrefresher.app/ | breathing pacer app | 2026-09-02 | hold (2026-11-25: 10 imp, 0 clicks, pos 3.0); indexed 2026-12-21 |
+| https://tryrefresher.app/support | brand + support | 2026-09-02 | hold (2026-11-25: not in the top 10 pages; listed as discovered, not inspected); indexed 2026-12-21 |
+| https://tryrefresher.app/privacy | brand + privacy | 2026-09-02 | hold (2026-11-25: 3 imp, pos 2.3); indexed 2026-12-21 |
+| https://tryrefresher.app/terms | brand + terms | 2026-09-02 | hold (2026-11-25: 3 imp, pos 3.3); indexed 2026-12-21 |
+| https://tryrefresher.app/press | brand + press kit | 2026-09-02 | hold (2026-11-25: 3 imp, pos 4.3); indexed 2026-12-21 |
+| https://tryrefresher.app/community | brand + community | 2026-10-19 | hold (2026-11-25: unknown to Google; no search value); NOT indexed 2026-12-21 |
+| https://tryrefresher.app/box-breathing-app | box breathing app | 2026-09-02 | hold (2026-11-25: 4 imp, pos 6.5, too little data); indexed 2026-12-21 |
+| https://tryrefresher.app/coherent-breathing-app | coherent breathing app | 2026-09-02 | learn (2026-11-25: 39 imp, 1 click, CTR 2.6%, pos 6.1, was 16.6; see clusters.md Notes); indexed 2026-12-21; refreshed 2026-12-22 for `5.5 breathing app`: pace table, FAQ, new title. Before: 69 impr, 2 clicks, pos 11.6 (28 days to 2026-12-20) |
+| https://tryrefresher.app/hrv-breathing-app | hrv breathing app | 2026-09-02 | hold (2026-11-25: 15 imp, 0 clicks, pos 10.0, was 14.6; refreshed 2026-11-02, judge 86); indexed 2026-12-21 |
+| https://tryrefresher.app/4-7-8-breathing-app | 4-7-8 breathing app | 2026-09-02 | hold (2026-11-02: 2 imp, pos 9.5, too little data); indexed 2026-12-21 |
+| https://tryrefresher.app/ice-and-fire-power-breathing-app | power breathing app | 2026-09-23 | hold (2026-11-25: indexed; the old /wim-hof-breathing-app URL, now a 308 here, had 40 imp, 1 click, pos 23.1 and should fade after the trademark rename); indexed 2026-12-21 |
+| https://tryrefresher.app/resonance-frequency-breathing | resonance frequency breathing | 2026-10-09 | hold (2026-11-25: 8 imp, pos 7.0, was 26.4; too little data to refresh); indexed 2026-12-21 |
+| https://tryrefresher.app/de/kohaerentes-atmen | kohärentes Atmen (de) | 2026-10-26 | hold (2026-11-25: crawled 10-29, not indexed; home link added); indexed 2026-12-21 |
+| https://tryrefresher.app/de/box-atmung-app | Box-Atmung App (de) | 2026-10-26 | hold (2026-11-25: crawled 10-29, not indexed; home link added); NOT indexed 2026-12-21 |
+| https://tryrefresher.app/es/respiracion-coherente | respiración coherente (es) | 2026-11-02 | hold (2026-11-25: indexed); indexed 2026-12-21 |
+| https://tryrefresher.app/es/respiracion-cuadrada | respiración cuadrada / de caja (es) | 2026-11-02 | hold (2026-11-25: crawled 11-02, not indexed; home link added); indexed 2026-12-21 |
+| https://tryrefresher.app/de/resonanzatmung | Resonanzatmung (de) | 2026-11-23 | hold (2026-11-25: crawled 11-24, not indexed; home link added); NOT indexed 2026-12-21 |
+| https://tryrefresher.app/paced-breathing | paced breathing | 2026-11-09 | hold (2026-11-25: indexed; video not indexed, "not on a watch page"); indexed 2026-12-21 |
+| https://tryrefresher.app/5-minute-box-breathing | 5 minute box breathing | 2026-11-18 | hold (2026-11-25: indexed; video not indexed, "not on a watch page"; title now says video); indexed 2026-12-21 |
+| https://tryrefresher.app/4-7-8-breathing-for-sleep | 4-7-8 breathing for sleep | 2026-11-18 | hold (2026-11-25: page and video indexed); indexed 2026-12-21 |
+| https://tryrefresher.app/4-2-6-2-breathing | 4-2-6-2 breathing | 2026-11-18 | hold (2026-11-25: page and video indexed); indexed 2026-12-21 |
+| https://tryrefresher.app/fr/coherence-cardiaque-exercice | cohérence cardiaque exercice (fr) | 2026-12-02 | new (judge 87); indexed 2026-12-21 |
+| https://tryrefresher.app/pt/coerencia-cardiaca | coerência cardíaca como fazer (pt) | 2026-12-02 | new (judge 82); indexed 2026-12-21 |
+| https://tryrefresher.app/ru/kogerentnoe-dyhanie | когерентное дыхание (ru) | 2026-12-02 | new (judge 84); indexed 2026-12-21 |
+| https://tryrefresher.app/it/coerenza-cardiaca-esercizi | coerenza cardiaca esercizi (it) | 2026-12-02 | new (judge 83); indexed 2026-12-21 |
+| https://tryrefresher.app/nl/hartcoherentie-ademhaling | hartcoherentie ademhaling (nl) | 2026-12-02 | new (judge 85); indexed 2026-12-21 |
+| https://tryrefresher.app/tr/koherent-nefes | koherent nefes (tr) | 2026-12-02 | new (judge 86); NOT indexed 2026-12-21 |
+| https://tryrefresher.app/ja/coherence-kokyuho | コヒーレンス呼吸法 やり方 (ja) | 2026-12-02 | new (judge 89); indexed 2026-12-21 |
+| https://tryrefresher.app/zh-hant/xiezhenshi-huxi | 諧振式呼吸 (zh-Hant) | 2026-12-02 | new (judge 88); indexed 2026-12-21 |
+| https://tryrefresher.app/hi/coherent-breathing-kaise-kare | coherent breathing कैसे करें (hi) | 2026-12-02 | new (judge 86); indexed 2026-12-21 |
+| https://tryrefresher.app/de | Atemübungs-App: Box, 4-7-8 und 5,5 Atemzüge pro Minute (de, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 91); indexed 2026-12-21 |
+| https://tryrefresher.app/es | App de respiración exacta al segundo: cuadrada, 4-7-8 (es, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 91); indexed 2026-12-21 |
+| https://tryrefresher.app/fr | Appli de cohérence cardiaque, 5,5 respirations par minute (fr, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 94); indexed 2026-12-21 |
+| https://tryrefresher.app/it | App di respirazione: quadrata, 4-7-8, 5,5 respiri al minuto (it, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 93); indexed 2026-12-21 |
+| https://tryrefresher.app/nl | Ademhalingsapp: box, 4-7-8 en coherent op 5,5 per minuut (nl, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 88); indexed 2026-12-21 |
+| https://tryrefresher.app/pt | Aplicativo de respiração: quadrada, 4-7-8 e 5,5 por minuto (pt, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 88); indexed 2026-12-21 |
+| https://tryrefresher.app/ru | Приложение для дыхания: квадрат, 4-7-8, 5,5 вдоха в минуту (ru, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 87); indexed 2026-12-21 |
+| https://tryrefresher.app/tr | Nefes egzersizi uygulaması: kutu, 4-7-8, dakikada 5,5 nefes (tr, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 90); indexed 2026-12-21 |
+| https://tryrefresher.app/hi | सेकंड तक सटीक ब्रीदिंग ऐप, 5.5 सांस प्रति मिनट (hi, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 86); indexed 2026-12-21 |
+| https://tryrefresher.app/ja | 秒単位で正確な呼吸法アプリ。コヒーレント呼吸は毎分5.5回 (ja, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 90); indexed 2026-12-21 |
+| https://tryrefresher.app/zh-hant | 精準到秒的呼吸 App，共振呼吸每分鐘 5.5 次 (zh-hant, home twin) | 2026-11-29 | — (new; hreflang group of 12 homes; judge 90); indexed 2026-12-21 |
+| https://tryrefresher.app/techniques | breathing techniques (hub) | 2026-11-29 | — (new; middle breadcrumb level of every en technique page); indexed 2026-12-21 |
+| https://tryrefresher.app/apple-watch-breathing-heart-rate | apple watch breathing heart rate | 2026-11-16 | hold (2026-11-25: discovered, never crawled; home link added); NOT indexed 2026-12-21 |
+| https://tryrefresher.app/box-breathing-vs-4-7-8 | box breathing vs 4-7-8 | 2026-12-07 | new (weekly run, judge 83; inbound from /box-breathing-app, /4-7-8-breathing-app, /5-minute-box-breathing, /paced-breathing); NOT indexed 2026-12-21 |
+| https://tryrefresher.app/custom-breathing-pattern-app | custom breathing pattern app | 2026-12-14 | new (weekly run; judge 88); NOT indexed 2026-12-21 |
 
 Verdicts of 2026-11-25 were read in the Search Console browser UI (the API returns 403 from the
 owner's network): 28 days to 2026-11-23, 2 clicks, 103 impressions. The 2026-11-02 verdicts are in

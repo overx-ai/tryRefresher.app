@@ -37,7 +37,7 @@ export const SITE_PAGES = [
   { slug: 'press',                  lastmod: '2026-10-19' },
   { slug: 'community',              lastmod: '2026-10-19' },
   { slug: 'box-breathing-app',      lastmod: '2026-12-14' },
-  { slug: 'coherent-breathing-app', lastmod: '2026-12-14' },
+  { slug: 'coherent-breathing-app', lastmod: '2026-12-22' },
   { slug: 'hrv-breathing-app',      lastmod: '2026-11-16' },
   { slug: '4-7-8-breathing-app',    lastmod: '2026-12-14' },
   { slug: 'ice-and-fire-power-breathing-app',  lastmod: '2026-11-24' },
