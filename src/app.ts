@@ -6,6 +6,7 @@ export const APP = {
   subtitle: 'Box, 4-7-8, Vagus & Resonant',
   appStoreId: '6759679041',
   appStoreUrl: 'https://apps.apple.com/app/id6759679041',
+  appStoreProviderToken: '128544487',
   // Channel-ID URL: it survives a handle rename.
   youtubeUrl: 'https://www.youtube.com/channel/UCPZrsHvG-XxorsXWtC3i6AA',
   supportEmail: 'support@overx.ai',
