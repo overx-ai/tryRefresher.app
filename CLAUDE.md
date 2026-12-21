@@ -144,3 +144,12 @@ Re-verify `seo/product.md` against the store when 2.0.0 ships.
   `seo/banned.md`, then an independent score with the skill's rubric. Threshold 80.
 - Verify: `npm run build`, then the greps in README "Verification".
 - Preview: `npm run preview`, read every page at 320px and 1440px in both colour schemes.
+
+## Code comments
+
+- **A comment is written only when it is essential to understanding intricate logic** — a non-obvious
+  algorithm, a workaround and why the obvious way fails, an invariant the code cannot state. If the
+  code already says it, the comment is noise and gets deleted.
+- **No boilerplate docstrings.** Nothing on getters, setters, DTOs, config, plumbing, or anything the
+  signature already says. Never a comment "just in case".
+- Comments rot; code does not. A wrong comment is worse than none.
