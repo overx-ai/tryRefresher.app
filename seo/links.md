@@ -7,11 +7,11 @@ Every page below was opened on 2026-11-25. App facts come from `product.md`, whi
 | Prospect | URL | Why it fits | Pitch | Sent | Result | Link won |
 |---|---|---|---|---|---|---|
 | the5krunner, Indie App Spotlight | https://the5krunner.com/2026/11/12/innerripple-apple-watch-baseline-scores/ | Series on indie Apple Watch apps, written by the developer and edited by the site. Says it is not sponsored. Readers care how HRV is measured | 1 (site blocks automated reading, use its contact form) | | | |
-| Empirical Health, Brandon Ballinger | https://www.empirical.health/blog/how-wearables-measure-hrv/ | Explains SDNN, RMSSD and Breathe-session readings; sells its own app, so a source link is the only realistic ask | 2 (Gmail draft 2026-12-22, not sent, hello@empirical.health) | | | |
-| Sano Labs | https://www.sanolabs.eu/en/blog/apple-watch-mindfulness-hrv | Says HRV is measured overnight, not in mindfulness sessions. We already cite it on /apple-watch-breathing-heart-rate. Sells its own app | 3 (Gmail draft 2026-12-22, not sent, info@sanolabs.eu) | | | |
-| The Sunrise Digest, Julia Whitford | https://thesunrisedigest.com/morning/best-breathing-apps-2026/ | Six-app test, free-timer pick is iBreathe. No paid coverage, 28 days of use before a review. reviews@thesunrisedigest.com | 4 (Gmail draft 2026-12-22, not sent, reviews@thesunrisedigest.com) | | | |
+| Empirical Health, Brandon Ballinger | https://www.empirical.health/blog/how-wearables-measure-hrv/ | Explains SDNN, RMSSD and Breathe-session readings; sells its own app, so a source link is the only realistic ask | 2 (hello@empirical.health) | 2026-12-21 | See private file | |
+| Sano Labs | https://www.sanolabs.eu/en/blog/apple-watch-mindfulness-hrv | Says HRV is measured overnight, not in mindfulness sessions. We already cite it on /apple-watch-breathing-heart-rate. Sells its own app | 3 (info@sanolabs.eu) | 2026-12-21 | See private file | |
+| The Sunrise Digest, Julia Whitford | https://thesunrisedigest.com/morning/best-breathing-apps-2026/ | Six-app test, free-timer pick is iBreathe. No paid coverage, 28 days of use before a review. reviews@thesunrisedigest.com | 4 (reviews@thesunrisedigest.com) | 2026-12-21 | See private file | |
 | ToolMenu | https://toolmenu.app/lists/best-breathing-apps | Breathing list with a free suggestion form (https://toolmenu.app/submit) that asks whether you're the maker. Rankings not for sale, some affiliate links | 5 | | | |
-| iphone-ticker.de, Nicolas | https://www.iphone-ticker.de/calmaria-2-0-elegante-gratis-app-vermittelt-beruhigende-atemtechniken-233702 | Covered Calmaria twice and Breathing Zone; takes app tips at the address on its Kontakt page. Last breathing article April 2024 | 6 (Gmail draft 2026-12-22, not sent, ifun.de@gmail.com, from its Kontakt page) | | | |
+| iphone-ticker.de, Nicolas | https://www.iphone-ticker.de/calmaria-2-0-elegante-gratis-app-vermittelt-beruhigende-atemtechniken-233702 | Covered Calmaria twice and Breathing Zone; takes app tips at the address on its Kontakt page. Last breathing article April 2024 | 6 (ifun.de@gmail.com, from its Kontakt page) | 2026-12-21 | See private file | |
 
 Opened and dropped: Othership, Declutter The Mind, Saagara and Pzizz (roundups by makers of competing apps), Choosing Therapy (earns commission from reviewed companies), Laxis (its own product in the list, no breathing section seen), applemag.fr (Apple's own app only). Not readable, so not listed: mindfulsuite.com, appstoretracker.com, freeappsforme.com, watchgeneration.fr.
 
@@ -66,3 +66,7 @@ ich habe deine beiden Artikel zu Calmaria gelesen. Ich entwickle Refresher, eine
 Box-Atmung, 4-7-8 und kohärentes Atmen sind kostenlos, ohne Konto und ohne Werbung. Weitere Funktionen gehören zu Premium. Mit Apple Watch zeigt die App den Puls vor und nach der Sitzung. Einen HRV-Wert pro Sitzung zeigt sie bewusst nicht: Die Watch misst dafür am Tag zu selten.
 
 Falls das für eure Leser passt, hier steht mehr: https://tryrefresher.app/de/box-atmung-app
+
+## Round 2 (2026-12-22)
+
+This repo is public, so prospects, pitches and replies now live in the private file `~/JACK/3FRONT/outreach/refresher-links-full.md`. Read it before adding anyone, and record results there.
