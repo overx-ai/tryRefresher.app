@@ -46,7 +46,7 @@ const t: HomeStrings = {
     ["Gemessen auf der Apple Watch.", "Die Differenz steht auf dem Abschlussbildschirm und bleibt in deinem Verlauf. Fehlt ein Messwert, zeigt die App nichts statt einer Null."],
     ["Deine HRV neben den Tagen, an denen du übst.", "Ein 30-Tage-Verlauf, gelesen aus Apple Health. Eine Zahl pro Sitzung gibt es nicht, den Grund findest du weiter unten."],
     ["In Apple Health eingetragen.", "Jede Sitzung landet dort als Achtsamkeitsminuten. Dein Verlauf synchronisiert sich über deine eigene iCloud, nicht über uns."],
-    ["Kein Konto nötig.", "Nichts anzulegen, keine Anmeldung. Keine Werbung und keine Werbe-SDKs. Käufe wickelt Apple ab."],
+    ["Kein Konto nötig.", "Nichts anzulegen, keine Anmeldung. Keine Werbung. Käufe wickelt Apple ab."],
   ],
   noteBy: (developer, app) => `${developer}, Entwickler von ${app}`,
   note: [

@@ -46,7 +46,7 @@ const t: HomeStrings = {
     ['Apple Watch’ta ölçülür.', 'Fark, tamamlama ekranında görünür ve geçmişinde kalır. Ölçüm yoksa uygulama sıfır yerine hiçbir şey göstermez.'],
     ['HRV değerin, seans yaptığın günlerle yan yana.', '30 günlük bir eğilim, Apple Sağlık’tan okunur. Seans başına bir sayı değildir, nedenini aşağıda bulabilirsin.'],
     ['Apple Sağlık’a yazılır.', 'Her seans farkındalık dakikası olarak kaydedilir. Geçmişin bizim üzerimizden değil, kendi iCloud’un üzerinden eşzamanlanır.'],
-    ['Hesap gerekmez.', 'Oluşturulacak bir hesap, girilecek bir oturum yok. Reklam yok, reklam SDK’sı yok. Satın almaları Apple yönetir.'],
+    ['Hesap gerekmez.', 'Oluşturulacak bir hesap, girilecek bir oturum yok. Reklam yok. Satın almaları Apple yönetir.'],
   ],
   noteBy: (developer, app) => `${app} geliştiricisi ${developer}`,
   note: [

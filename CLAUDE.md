@@ -78,7 +78,7 @@ From `JustBreathe/docs/074-positioning-the-instrument.md` and
 - **HRV is a 30-day trend, never a per-session delta.** The only sanctioned sentence is
   *"see your HRV alongside the days you practise"*.
 - **Never write "no trackers".** `/privacy` discloses IDFV, anonymous events to
-  `analytics.overx.ai` and an ASA attribution token. Say "no ads, no ad SDKs, no account".
+  `analytics.overx.ai` and an ASA attribution token. Say "no ads, no account". Never "no ad SDKs": the Android app has AppsFlyer (`npm test` checks).
 - **Heart rate is measured on Apple Watch.** An iPhone has no sensor, and the in-app switch
   defaults off.
 - **No competitor-superiority claims** without a current cited source. The old "no competitor

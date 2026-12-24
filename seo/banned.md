@@ -96,7 +96,7 @@ rate variability` · `Struggling with anxiety, racing thoughts, or poor sleep?`
 
 - **"No trackers" / "we track nothing".** The site's own `/privacy` discloses IDFV, anonymous
   usage events to `analytics.overx.ai` and an Apple Search Ads attribution token. The defensible
-  wording is **"No ads and no ad SDKs"** and **"no account required"**. Never assert an absolute
+  wording is **"No ads"** (the Android app has AppsFlyer, so never "no ad SDKs") and **"no account required"**. Never assert an absolute
   the same domain contradicts two clicks away.
 - **A price in structured data.** `offers.price` is a price statement in machine-readable form,
   and it is territory-set. Use `isAccessibleForFree` and let the App Store quote the number.

@@ -46,7 +46,7 @@ const t: HomeStrings = {
     ["Misurata su Apple Watch.", "La differenza compare nella schermata finale e resta nella tua cronologia. Se manca la lettura, l'app non mostra nulla invece di uno zero."],
     ["La tua HRV accanto ai giorni in cui pratichi.", "Un andamento di 30 giorni, letto dall'app Salute. Non è un numero per sessione, e il motivo è spiegato più sotto."],
     ["Registrato nell'app Salute.", "Ogni sessione entra come minuti di consapevolezza. La cronologia si sincronizza con il tuo iCloud e non passa da noi."],
-    ["Nessun account.", "Niente da creare, nessun accesso da fare. Niente pubblicità e nessun SDK pubblicitario. Gli acquisti li gestisce Apple."],
+    ["Nessun account.", "Niente da creare, nessun accesso da fare. Niente pubblicità. Gli acquisti li gestisce Apple."],
   ],
   noteBy: (developer, app) => `${developer}, sviluppatore di ${app}`,
   note: [

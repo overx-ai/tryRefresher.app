@@ -46,7 +46,7 @@ const t: HomeStrings = {
     ["Mesurée sur l'Apple Watch.", "L'écart s'affiche sur l'écran de fin de séance et reste dans votre historique. Sans mesure, l'app n'affiche rien plutôt qu'un zéro."],
     ["Votre VFC à côté des jours où vous pratiquez.", "Une tendance sur 30 jours, lue dans Apple Health. Ce n'est pas un chiffre par séance, et la raison est expliquée plus bas."],
     ["Enregistré dans Apple Health.", "Chaque séance y entre en minutes de pleine conscience. Votre historique se synchronise via votre propre iCloud, et non par nous."],
-    ["Aucun compte nécessaire.", "Rien à créer, aucune connexion. Pas de publicité, pas de SDK publicitaire. Les achats passent par Apple."],
+    ["Aucun compte nécessaire.", "Rien à créer, aucune connexion. Pas de publicité. Les achats passent par Apple."],
   ],
   noteBy: (developer, app) => `${developer}, développeur de ${app}`,
   note: [

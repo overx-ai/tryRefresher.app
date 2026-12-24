@@ -46,7 +46,7 @@ const t: HomeStrings = {
     ["Medido en el Apple Watch.", "La diferencia aparece en la pantalla final y queda en tu historial. Si no hay lectura, la app no muestra nada en lugar de un cero."],
     ["Tu VFC junto a los días que practicas.", "Una tendencia de 30 días, leída de la app Salud. No es un número por sesión, y el motivo está más abajo."],
     ["Guardado en la app Salud.", "Cada sesión se registra como minutos de mindfulness. Tu historial se sincroniza con tu propio iCloud, no a través de nosotros."],
-    ["Sin cuenta.", "Nada que crear, ningún inicio de sesión. Sin anuncios y sin SDK publicitarios. Las compras las gestiona Apple."],
+    ["Sin cuenta.", "Nada que crear, ningún inicio de sesión. Sin anuncios. Las compras las gestiona Apple."],
   ],
   noteBy: (developer, app) => `${developer}, desarrollador de ${app}`,
   note: [

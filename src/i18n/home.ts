@@ -78,7 +78,7 @@ export const HOME_EN: HomeStrings = {
     ['Measured on Apple Watch.', "The delta lands on the completion screen and stays in your history. When there's no reading, the app shows nothing rather than a zero."],
     ['Your HRV alongside the days you practise.', "A 30-day trend, read from Apple Health. It's not a per-session number, and the reason is below."],
     ['Written to Apple Health.', 'Each session goes in as mindfulness minutes. Your history syncs through your own iCloud, not through us.'],
-    ['No account needed.', 'Nothing to create and nothing to log into. No ads and no ad SDKs. Purchases are handled by Apple.'],
+    ['No account needed.', 'Nothing to create and nothing to log into. No ads. Purchases are handled by Apple.'],
   ],
   noteBy: (developer, app) => `${developer}, developer of ${app}`,
   note: [

@@ -46,7 +46,7 @@ const t: HomeStrings = {
     ['Gemeten op Apple Watch.', 'Het verschil staat op het eindscherm en blijft in je geschiedenis. Is er geen meting, dan toont de app niets in plaats van een nul.'],
     ['Je HRV naast de dagen dat je oefent.', 'Een trend over 30 dagen, gelezen uit Apple Health. Het is geen getal per sessie, en waarom lees je hieronder.'],
     ['Naar Apple Health geschreven.', 'Elke sessie komt erin als mindfulnessminuten. Je geschiedenis synchroniseert via je eigen iCloud, niet via ons.'],
-    ['Geen account nodig.', 'Niets aan te maken en nergens in te loggen. Geen advertenties en geen advertentie-SDK’s. Aankopen lopen via Apple.'],
+    ['Geen account nodig.', 'Niets aan te maken en nergens in te loggen. Geen advertenties. Aankopen lopen via Apple.'],
   ],
   noteBy: (developer, app) => `${developer}, ontwikkelaar van ${app}`,
   note: [
