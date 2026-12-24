@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev --host 0.0.0.0",
     "build": "astro build",
+    "test": "astro build && node --test tests/*.test.mjs",
     "preview": "astro preview --host 0.0.0.0"
   },
   "dependencies": {

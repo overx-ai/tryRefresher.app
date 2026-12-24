@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { test } from 'node:test';
+
+const dist = new URL('../dist/', import.meta.url);
+const text = (page) =>
+  readFileSync(new URL(page, dist), 'utf8').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+const pages = readdirSync(dist, { recursive: true }).filter((f) => f.endsWith('.html'));
+const legal = (slug) => text(pages.find((p) => p === `${slug}.html` || p === `${slug}/index.html`));
+
+test('the policy names AppsFlyer, what it gets, and the way out', () => {
+  const policy = legal('privacy');
+  for (const fact of [
+    'AppsFlyer', 'Android advertising ID', 'IP address', 'Settings → Ad measurement',
+    'European Economic Area, the United Kingdom or Switzerland',
+    'Health Connect data, heart rate, mood and sessions are never sent to AppsFlyer',
+  ]) assert.ok(policy.includes(fact), fact);
+});
+
+test('the policy keeps no promise the Android app breaks', () => {
+  const policy = legal('privacy');
+  for (const promise of [
+    'which Refresher never reads', 'We do not use advertising networks or ad-related SDKs',
+    'There are no advertising networks', 'We do not sell, share, or disclose any user data to any party',
+    'or the Android advertising ID)', 'We do not engage in cross-app or cross-site tracking.',
+  ]) assert.ok(!policy.includes(promise), promise);
+});
+
+test('the deletion page says how to reach what AppsFlyer holds', () => {
+  assert.match(legal('delete-account'), /AppsFlyer/);
+});
+
+test('no page promises an app without ad SDKs', () => {
+  const sdk = /ad SDK|Werbe-SDK|SDK pubblicitari|SDK publicitari|SDK publicitaire|reklam SDK|विज्ञापन SDK|advertentie-SDK|рекламных SDK|廣告 SDK|SDKs de anúncios|広告SDK/i;
+  assert.deepEqual(pages.filter((p) => sdk.test(text(p))), []);
+});
