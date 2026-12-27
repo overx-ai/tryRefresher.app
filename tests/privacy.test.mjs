@@ -17,6 +17,11 @@ test('the policy names AppsFlyer, what it gets, and the way out', () => {
   ]) assert.ok(policy.includes(fact), fact);
 });
 
+test('the policy covers the stress check and where its readings stay', () => {
+  const policy = legal('privacy');
+  for (const fact of ['Stress check (Apple Watch users only)', 'it is not a medical assessment']) assert.ok(policy.includes(fact), fact);
+});
+
 test('the policy keeps no promise the Android app breaks', () => {
   const policy = legal('privacy');
   for (const promise of [

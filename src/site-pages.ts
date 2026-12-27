@@ -31,7 +31,7 @@ export const SITE_PAGES = [
   ...NON_DEFAULT_LOCALES.map((locale) => ({ slug: '' as const, lastmod: HOME_LASTMOD[locale] ?? '2026-11-29', locale })),
   { slug: 'techniques',             lastmod: '2026-12-14' },
   { slug: 'support',                lastmod: '2026-09-02' },
-  { slug: 'privacy',                lastmod: '2026-12-24' },
+  { slug: 'privacy',                lastmod: '2026-12-27' },
   { slug: 'delete-account',         lastmod: '2026-12-24' },
   { slug: 'terms',                  lastmod: '2026-09-03' },
   { slug: 'press',                  lastmod: '2026-10-19' },
