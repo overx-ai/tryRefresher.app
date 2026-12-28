@@ -22,6 +22,11 @@ test('the policy covers the stress check and where its readings stay', () => {
   for (const fact of ['Stress check (Apple Watch users only)', 'it is not a medical assessment', 'recorded by the same app']) assert.ok(policy.includes(fact), fact);
 });
 
+test('the policy says what the age range switches off and that we never get it', () => {
+  const policy = legal('privacy');
+  for (const fact of ['asks Apple or Google for your age range', 'We never receive the answer', 'on iPhone, in your own backup']) assert.ok(policy.includes(fact), fact);
+});
+
 test('the policy keeps no promise the Android app breaks', () => {
   const policy = legal('privacy');
   for (const promise of [

@@ -1,6 +1,6 @@
 {
   "pageTitle": "Privacy Policy",
-  "lastUpdated": "Last Updated: December 27, 2026",
+  "lastUpdated": "Last Updated: December 29, 2026",
   "disclaimerTitle": "The Short Version",
   "disclaimerText": "This policy covers Refresher for iPhone, iPad, Apple Watch and Android. Refresher keeps almost all of your data on your device or in your own backup: your private iCloud account on Apple devices, your Google account backup on Android. We collect limited anonymous analytics to improve the app and use RevenueCat for subscription management. Your display name stays on your device and in that backup. It is sent to our servers only if you also give us your email address, so that we can address you by name. We collect your email address only if you voluntarily opt in — either during onboarding or later in Settings; providing an email is always optional and can be deleted at any time from Settings → Privacy &amp; Data → Delete my data inside the app. On iPhone, iPad and Apple Watch we do not collect your location or any other personally identifiable information. On Android we also measure which ad or link led to an install, with a service called AppsFlyer. You can turn that off, and in some countries it stays off until you turn it on (section 5). We do not show ads.",
   "sections": [
@@ -38,7 +38,7 @@
     },
     {
       "title": "9. Children’s Privacy",
-      "content": "<p>Refresher does not knowingly collect personal information from children under the age of 13 (or the applicable age in your jurisdiction, such as 16 in the European Economic Area under GDPR). Refresher for Android is meant for people aged 18 and over. If you believe a child has somehow provided personal information through the App, please contact us and we will investigate promptly.</p>"
+      "content": "<p>Refresher does not knowingly collect personal information from children under the age of 13 (or the applicable age in your jurisdiction, such as 16 in the European Economic Area under GDPR). Refresher for Android is meant for people aged 18 and over. If you believe a child has somehow provided personal information through the App, please contact us and we will investigate promptly.</p><p>Where the law requires it, for example in California from January 1, 2027, Refresher asks Apple or Google for your age range. We never receive the answer: it stays on your device and, on iPhone, in your own backup. If it says you are under 13, Refresher turns off analytics, community, leaderboard, email, the feedback form and iCloud sync. If it says you are under 16, it turns off install attribution.</p>"
     },
     {
       "title": "10. Data Security",
