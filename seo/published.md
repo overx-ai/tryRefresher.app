@@ -47,6 +47,7 @@
 | https://tryrefresher.app/apple-watch-breathing-heart-rate | apple watch breathing heart rate | 2026-11-16 | hold (2026-11-25: discovered, never crawled; home link added); NOT indexed 2026-12-21 |
 | https://tryrefresher.app/box-breathing-vs-4-7-8 | box breathing vs 4-7-8 | 2026-12-07 | new (weekly run, judge 83; inbound from /box-breathing-app, /4-7-8-breathing-app, /5-minute-box-breathing, /paced-breathing); NOT indexed 2026-12-21 |
 | https://tryrefresher.app/custom-breathing-pattern-app | custom breathing pattern app | 2026-12-14 | new (weekly run; judge 88); NOT indexed 2026-12-21 |
+| https://tryrefresher.app/how-long-to-do-box-breathing | how long should you do box breathing | 2026-12-28 | new (weekly run, judge 89; inbound from /box-breathing-app, /5-minute-box-breathing, /box-breathing-vs-4-7-8, /techniques) |
 
 Verdicts of 2026-11-25 were read in the Search Console browser UI (the API returns 403 from the
 owner's network): 28 days to 2026-11-23, 2 clicks, 103 impressions. The 2026-11-02 verdicts are in
@@ -86,5 +87,10 @@ Each page renders its own sources list; this is the register.
 | /apple-watch-breathing-heart-rate | https://support.apple.com/en-lb/guide/watch/heart-rate-apda88aefe4c/11/watchos | fetched 2026-11-16: heart rate monitored for Breathe and Reflect by default; clean, dry wrist; skin contact |
 | /apple-watch-breathing-heart-rate | https://www.sanolabs.eu/blog/apple-watch-mindfulness-hrv/ | fetched 2026-11-16: HRV overnight via SDNN, "not during mindfulness sessions" |
 | /apple-watch-breathing-heart-rate | https://athlyticapp.helpscoutdocs.com/article/23-using-the-mindfulness-app-for-hrv-in-athlytic | fetched 2026-11-16: a Mindfulness session triggers an HRV reading, usually above the sleep average; breathe naturally |
+
+| /how-long-to-do-box-breathing | https://health.clevelandclinic.org/box-breathing-benefits | fetched 2026-12-28: three to four rounds, one or two times a day, not straining |
+| /how-long-to-do-box-breathing | https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/ | fetched 2026-12-28: Balban 2023, 5 min once a day for 28 days, 21 of 108 in the box group, side length from a timed slow exhale (3-4, 5-6 or 8-10 s) |
+| /how-long-to-do-box-breathing | https://www.medicalnewstoday.com/articles/321805 | fetched 2026-12-28: at least three repeats, ideally 4 minutes; Mark Divine: minimum of 5 minutes |
+| /how-long-to-do-box-breathing | https://www.healthline.com/health/copd/box-breathing | fetched 2026-12-28: four cycles in one sitting, several times daily or as needed; stop if breathless or dizzy |
 
 Fetch failures recorded so nobody retries them blind: sleepfoundation.org/sleep-hygiene/4-7-8-breathing (404, 2026-11-18), livestrong.com box-breathing article (301 to everydayhealth.com, not read, 2026-11-18), saprea.org paced-breathing (403, 2026-11-09), drweil.com (403), health.harvard.edu HRV post (404), health.clevelandclinic.org/what-is-heart-rate-variability (404).

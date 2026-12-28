@@ -1,0 +1,141 @@
+---
+import TechniqueLayout from '../layouts/TechniqueLayout.astro';
+---
+
+<TechniqueLayout
+  slug="how-long-to-do-box-breathing"
+  technique="box"
+  crumb="How long to do box breathing"
+  query="How long should you do box breathing?"
+  title="How long should you do box breathing? 1 to 5 minutes"
+  description="Box breathing takes 16 seconds a round. What 3 rounds, 4 rounds and 5 minutes come to, how many times a day, and why your round count may not be 19."
+  article={{ datePublished: '2026-12-28' }}
+  lede="Sixteen seconds a round. Some sources count rounds and others count minutes, so here are both on one clock, with who said what."
+  answer="Do box breathing for one to five minutes. At four seconds a side, a round takes 16 seconds, so the Cleveland Clinic's three to four rounds come to about a minute, and it suggests doing that once or twice a day. The one-month trial that included box breathing used five minutes, once a day. That's about 19 rounds at four seconds a side."
+  sections={[
+    {
+      h2: 'How many rounds of box breathing is that in minutes?',
+      paras: [
+        "A round is four equal sides: in, hold, out, hold. Multiply the length of one side by four, then by the number of rounds, and you have your session.",
+        "Four seconds is the usual side, but it isn't the only one, and one second either way adds up. Eighteen rounds take 3:36 with three-second sides and 6:00 with five-second ones.",
+      ],
+      table: {
+        caption: 'Session length in minutes and seconds, by round count and by the length of one side.',
+        head: ['Rounds', '3 s a side', '4 s a side', '5 s a side'],
+        rows: [
+          ['1', '0:12', '0:16', '0:20'],
+          ['3', '0:36', '0:48', '1:00'],
+          ['4', '0:48', '1:04', '1:20'],
+          ['8', '1:36', '2:08', '2:40'],
+          ['12', '2:24', '3:12', '4:00'],
+          ['18', '3:36', '4:48', '6:00'],
+          ['19', '3:48', '5:04', '6:20'],
+          ['38', '7:36', '10:08', '12:40'],
+        ],
+      },
+      aside: [
+        "I had to pick a default round count for box in Refresher, and I picked 18, because 18 rounds of 16 seconds end at 4:48. No whole number lands on five minutes: 19 rounds end at 5:04. I'd rather the app say 4:48 than round it up to five.",
+      ],
+    },
+    {
+      h2: 'What do the sources recommend?',
+      paras: [
+        "They don't agree, and it's mostly because some count rounds and others count minutes. The health sites start small. Mark Divine, who used the pattern in Navy SEAL training, sets five minutes as the minimum, and the 2023 trial used exactly five.",
+      ],
+      table: {
+        caption: 'Recommended amounts, checked on 28 December 2026. Conversions use a 16-second round, except the trial, where the side length varied.',
+        head: ['Source', 'What it says', 'On the clock', 'How often'],
+        rows: [
+          ['Cleveland Clinic', '3 to 4 rounds', '0:48 to 1:04', 'once or twice a day'],
+          ['Healthline', '4 cycles in one sitting', '1:04', 'several times a day, or as needed'],
+          ['Medical News Today', 'at least 3 rounds, ideally 4 minutes', '0:48 to 4:00', 'not stated'],
+          ['Mark Divine of SEALFIT, quoted there', 'at least 5 minutes', '19 rounds or more', 'after waking, or after work'],
+          ['2023 trial (Balban and colleagues)', '5 minutes', '7 to 25 rounds, depending on the side', 'once a day for 28 days'],
+        ],
+      },
+    },
+    {
+      h2: 'Is five minutes better than one?',
+      paras: [
+        "None of these sources tested that. The trial gave every group five minutes, so it can't say whether one minute falls short or ten adds anything. The box group was also small, 21 of the 108 people enrolled.",
+        "So I'd use one minute as the start and five as the target. Four rounds is short enough to do before a meeting. If the holds still feel easy at the end, add rounds until you're near five minutes, and stay there unless you have a reason to go on.",
+      ],
+    },
+    {
+      h2: 'Should every side be four seconds?',
+      paras: [
+        "Not in the trial. Before starting, each person timed one slow exhale: four normal breaths, one full inhale, then out as slowly as possible until the lungs were empty. The number of seconds set the length of their box.",
+        "That changes the round count. Five minutes is 25 rounds with three-second sides, 15 with five-second sides and seven and a half with ten-second ones. Nineteen rounds is only right for a four-second box.",
+        "Anyone who had to strain was told to shorten all four sides. That's worth copying: cut the side before you cut the session.",
+      ],
+      table: {
+        caption: 'How the 2023 trial set the box. Rounds in five minutes are worked out from the side length.',
+        head: ['Your slowest exhale', 'Length of each side', 'Rounds in 5 minutes'],
+        rows: [
+          ['0 to 20 s', '3 to 4 s', '19 to 25'],
+          ['25 to 45 s', '5 to 6 s', '12 to 15'],
+          ['50 to 75 s or more', '8 to 10 s', '7 to 9'],
+        ],
+      },
+      aside: [
+        "In Refresher I fixed Box at 4-4-4-4 and left no slider for the sides, because a 3-5-3-5 \"box\" is a different pattern. What you change is the round count. If you want 3-3-3-3 or 5-5-5-5, you build it yourself in Builder, which is Premium.",
+      ],
+    },
+    {
+      h2: 'When should you stop?',
+      paras: [
+        "When a hold turns into effort. The Cleveland Clinic's advice is to stay at your comfort level and breathe gently, without straining. A clenched jaw or a gasp at the end of the empty hold means the side is too long for you today.",
+        "If you get breathless or dizzy, stop immediately and breathe normally. Healthline says to seek medical attention immediately if it doesn't go away after you stop.",
+      ],
+    },
+  ]}
+  howTo={{
+    name: 'How to find your box breathing length',
+    description: 'Start with four rounds, about a minute, then add rounds toward five minutes while the holds stay easy.',
+    totalTime: 'PT1M4S',
+    tools: ['A clock with seconds, or Refresher on iPhone, iPad or Apple Watch to count the rounds'],
+    steps: [
+      { name: 'Do one test round', seconds: 16, text: 'In through the nose for four, hold for four, out for four, hold for four. If four strains, use three.' },
+      { name: 'Do four rounds', seconds: 64, text: 'About a minute. Keep every side the same length.' },
+      { name: 'Repeat it once more that day', text: 'Morning and after work are the two times the sources name.' },
+      { name: 'Add two or three rounds at a time', text: 'Do that only while the last hold feels like the first. Eighteen rounds is 4:48.' },
+      { name: 'Shorten the sides on strain', text: 'Take a second off all four. If it still strains, end there.' },
+    ],
+  }}
+  faqs={[
+    {
+      q: 'How many rounds of box breathing should I do?',
+      a: "Three to four to begin with, which is what the Cleveland Clinic suggests. That's 48 to 64 seconds at four seconds a side. For a five-minute session, count 18 or 19 rounds.",
+    },
+    {
+      q: 'How many times a day should you do box breathing?',
+      a: "Once or twice is the Cleveland Clinic's suggestion. Healthline says several times a day or as needed. In the 2023 trial, people did it once a day.",
+    },
+    {
+      q: 'How long can you do box breathing for?',
+      a: "None of the sources on this page sets an upper limit. In Refresher the round count goes up to 200, which is 53:20. Let the holds decide: once they strain, you've gone long enough.",
+    },
+    {
+      q: 'Is one minute of box breathing enough?',
+      a: "One minute is what the Cleveland Clinic's three to four rounds add up to, so it's a normal amount. No source here compared one minute with five.",
+    },
+    {
+      q: 'Does box breathing have to be 4 seconds?',
+      a: "No. Medical News Today suggests three counts if four is hard, and five or six once you're used to it. Keep all four sides equal, or it stops being a box.",
+    },
+  ]}
+  siblings={[
+    { slug: '5-minute-box-breathing', anchor: '5 minute box breathing, 4-4-4-4 on video to follow now' },
+    { slug: 'box-breathing-app', anchor: 'Box breathing app, with a round count from 1 to 200' },
+    { slug: 'box-breathing-vs-4-7-8', anchor: 'Box breathing vs 4-7-8, both rounds on one clock' },
+    { slug: 'custom-breathing-pattern-app', anchor: 'Custom breathing pattern app, for a box with longer or shorter sides' },
+  ]}
+  sources={[
+    { url: 'https://health.clevelandclinic.org/box-breathing-benefits', supports: 'three to four rounds, one or two times a day, first thing in the morning or after a stressful day of work, staying at your comfort level without straining (fetched 2026-12-28)' },
+    { url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/', supports: 'Balban and colleagues, 2023: five minutes once a day for 28 days, 21 of 108 people in the box group, side length set from a timed slow exhale, and the instruction to shorten the sides on strain (fetched 2026-12-28)' },
+    { url: 'https://www.medicalnewstoday.com/articles/321805', supports: 'at least three repeats and ideally four minutes, three counts if four is hard, five or six later, and Mark Divine\'s minimum of five minutes (fetched 2026-12-28)' },
+    { url: 'https://www.healthline.com/health/copd/box-breathing', supports: 'four cycles in one sitting, several times a day or as needed, and stopping when breathless or dizzy (fetched 2026-12-28)' },
+  ]}
+  closeH2="Pick a number and let it count."
+  closeP="Set four rounds in Refresher, or leave the default 18. Box is free from the first session, on iPhone, iPad and Apple Watch."
+/>

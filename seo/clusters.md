@@ -28,6 +28,8 @@ prop: Article schema and a byline, no hero badge or datasheet.
   (2026-11-16, weekly run, judge 85; inbound from /hrv-breathing-app, /coherent-breathing-app, /paced-breathing)
 - box breathing vs 4-7-8 — both rounds on one clock, which for which moment → `/box-breathing-vs-4-7-8`
   (2026-12-07, weekly run, judge 83; inbound from /box-breathing-app, /4-7-8-breathing-app, /5-minute-box-breathing, /paced-breathing)
+- how long to do box breathing: rounds against minutes, who recommends what → `/how-long-to-do-box-breathing`
+  (2026-12-28, weekly run, judge 89; inbound from /box-breathing-app, /5-minute-box-breathing, /box-breathing-vs-4-7-8, /techniques)
 
 ## Cluster: sessions with video
 Do-it-now intent: the page's main content is one of our YouTube sessions (click-to-play, `VideoObject`),
