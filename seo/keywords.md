@@ -309,3 +309,19 @@ one Hindi list page (physiotherapyhindi.in) covers the technique as a subsection
 | box breathing kaise kare | hi | technique | how-to | med (est., not measured) | Top suggestion for "box breathing kaise"; also "box breathing in hindi", "बॉक्स ब्रीदिंग क्या है". Strongest next hi page | idea |
 | 4 7 8 breathing in hindi | hi | technique | how-to / definition | low-med (est., not measured) | "benefits in hindi" tail carries causal-claim risk | idea |
 | coherent breathing 5 seconds | hi | technique | how-to | low (est., not measured) | Same intent as the live page; no second URL | idea |
+
+## Cross-site research (2026-12-29, `/seo research`)
+
+Sources: Search Console and Bing to 2026-12-28, Google autocomplete per locale, one US web search per shortlisted keyword (local rank order is not verified).
+
+What the data says: broad technique terms are out of reach for now. /de/kohaerentes-atmen gets 264 impressions in 28 days at position 77; nl sits near 87 and it at 96. That is an authority problem, so more pages on those terms won't fix it. Narrow queries do reach page one: "5.5 breathing app" is at 5.6, seen from about 20 countries. The ja, hi and zh-Hant pages sit at 4 to 18 on very little data (5 to 17 impressions each).
+
+| keyword | Locale | cluster | intent | volume (estimated) | competition note | status |
+|---|---|---|---|---|---|---|
+| 478呼吸法做幾次 | zh-Hant | technique explainers | definition | autocomplete, exact phrase | TVBS, LINE Today, edh.tw: health news that disagrees (four cycles twice a day vs 3 to 5 repeats). Fit: the open question of our 16-round default against the app's own "four to eight cycles" | idea (first pick) |
+| box breathing kaise kare | hi | technique | how-to | autocomplete: 3, plus 7 for `box breathing in hindi` | US web search returned English pages only (WebMD, Healthline, Zee News, Apollo). Already in the hi backlog; evidence renewed | idea (second pick) |
+| ボックス呼吸法 | ja | technique | how-to | autocomplete: 6, incl. アプリ and やり方 | Lifehacker Japan, Business Insider Japan, App Store listings. Fit: "I fixed box at 4-4-4-4". Skip the 効果 angle (claim rules) | idea (third pick) |
+| 4-7-8 breathing how many cycles / times a day | en | technique explainers | definition | autocomplete: 10 | Cleveland Clinic, WebMD, Healthline, University of Arizona. Partly answered in FAQs on both 4-7-8 pages | idea: only if /how-long-to-do-box-breathing (same shape) has impressions by 2027-02-01 |
+| 5.5 breathing timer / 5.5 second breathing | en | technique | tool / definition | autocomplete: 10 for `5.5 breathing` | SERP not read | idea: input for the next refresh of /coherent-breathing-app (cooldown now), no new page |
+| kutu nefesi nasıl yapılır | tr | technique | how-to | autocomplete: 8 for `kutu nefesi` | SERP not read | idea: wait until /tr/koherent-nefes is indexed |
+| resperate app / alternative | en | n/a | product | autocomplete | A blood-pressure device: medical intent | rejected (claim rules) |
