@@ -22,6 +22,11 @@ test('the policy covers the stress check and where its readings stay', () => {
   for (const fact of ['Stress check (Apple Watch users only)', 'it is not a medical assessment', 'recorded by the same app']) assert.ok(policy.includes(fact), fact);
 });
 
+test('the policy covers support messages, Telegram included, and how to delete them', () => {
+  const policy = legal('privacy');
+  for (const fact of ['Messages to support', 'delivered to us through Telegram', 'up to 365 days', 'your conversation with support']) assert.ok(policy.includes(fact), fact);
+});
+
 test('the policy says what the feed shows', () => {
   assert.ok(legal('privacy').includes('technique and length, with your streak and your longest session or best hold'));
 });
